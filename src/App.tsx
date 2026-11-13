@@ -5,9 +5,13 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
       <header className="bg-blue-900 text-white shadow-md p-4">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center space-x-2">
-            <span className="text-2xl font-bold tracking-tight">CIVICA</span>
-            <span className="text-xs bg-blue-700 uppercase px-2 py-0.5 rounded font-semibold text-blue-100">Prototype</span>
+          <div className="flex items-center space-x-3">
+            <img src="/civica-logo-mark.svg" alt="Logo Civica" className="h-10 w-10 drop-shadow" />
+            <div className="flex flex-col">
+              <span className="text-2xl font-black tracking-tight leading-none">Civica</span>
+              <span className="text-[10px] text-blue-200 tracking-wider uppercase font-semibold">République du Cameroun</span>
+            </div>
+            <span className="text-xs bg-blue-800/80 uppercase px-2 py-0.5 rounded font-semibold text-blue-100 ml-2 border border-blue-600/40">Prototype</span>
           </div>
           <nav className="space-x-4 text-sm font-medium">
             <a href="#services" className="hover:text-blue-200">Démarches</a>

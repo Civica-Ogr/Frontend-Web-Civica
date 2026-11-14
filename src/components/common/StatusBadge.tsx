@@ -84,3 +84,4 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ statut, size = 'md' })
     </span>
   );
 };
+

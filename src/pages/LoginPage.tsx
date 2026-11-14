@@ -15,12 +15,10 @@ export const LoginPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [isUnverified, setIsUnverified] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setIsUnverified(false);
     setLoading(true);
 
     try {
@@ -32,7 +30,10 @@ export const LoginPage: React.FC = () => {
       const msg = err.response?.data?.message || 'Identifiant ou mot de passe incorrect.';
 
       if (status === 403) {
-        setIsUnverified(true);
+        // L'email est retourné dans la réponse backend, sinon on utilise l'identifiant saisi
+        const emailFromResponse = err.response?.data?.email || identifiant;
+        navigate(`/verify-email?email=${encodeURIComponent(emailFromResponse)}`);
+        return;
       }
       setError(msg);
     } finally {
@@ -60,19 +61,7 @@ export const LoginPage: React.FC = () => {
         {error && (
           <div className="bg-rose-50 border border-rose-200 rounded-xl p-3.5 flex items-start gap-2.5 text-rose-800 text-xs leading-relaxed">
             <AlertCircle size={16} className="shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <span>{error}</span>
-              {isUnverified && (
-                <div className="pt-1">
-                  <Link
-                    to={`/verify-email?email=${encodeURIComponent(identifiant)}`}
-                    className="font-bold underline text-rose-900 hover:text-rose-950 block"
-                  >
-                    Cliquez ici pour saisir votre code de vérification
-                  </Link>
-                </div>
-              )}
-            </div>
+            <span>{error}</span>
           </div>
         )}
 

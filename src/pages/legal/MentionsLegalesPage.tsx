@@ -156,3 +156,4 @@ export const MentionsLegalesPage: React.FC = () => {
     </div>
   );
 };
+

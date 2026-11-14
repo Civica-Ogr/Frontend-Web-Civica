@@ -54,3 +54,4 @@ export const StepWizard: React.FC<StepWizardProps> = ({ currentStep, steps }) =>
     </div>
   );
 };
+

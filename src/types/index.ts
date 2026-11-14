@@ -127,3 +127,4 @@ export interface VerifyEmailRequest {
 export interface ResendCodeRequest {
   email: string;
 }
+

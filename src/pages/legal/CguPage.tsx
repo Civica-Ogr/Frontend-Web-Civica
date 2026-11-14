@@ -203,3 +203,4 @@ export const CguPage: React.FC = () => {
     </div>
   );
 };
+

@@ -196,3 +196,4 @@ export const SupportPage: React.FC = () => {
     </div>
   );
 };
+

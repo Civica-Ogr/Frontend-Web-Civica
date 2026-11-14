@@ -166,3 +166,4 @@ export const ConfidentialitePage: React.FC = () => {
     </div>
   );
 };
+

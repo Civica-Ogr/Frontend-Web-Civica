@@ -110,22 +110,96 @@ export const ConfidentialitePage: React.FC = () => {
         </div>
       </Section>
 
-      <Section title="6. Sécurité des données">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {[
-            { icon: Lock, label: 'Chiffrement des mots de passe', desc: 'Algorithme BCrypt avec sel aléatoire' },
-            { icon: ShieldCheck, label: 'Authentification JWT', desc: 'Tokens signés HS256, expiration 24h' },
-            { icon: Eye, label: 'Alertes de connexion', desc: 'Email automatique à chaque connexion' },
-            { icon: Database, label: 'Stockage sécurisé', desc: 'Base PostgreSQL sur serveur privé' },
-          ].map(({ icon: Icon, label, desc }) => (
-            <div key={label} className="bg-slate-50 rounded-xl p-3 flex items-start gap-2.5">
-              <Icon size={15} className="text-blue-900 shrink-0 mt-0.5" />
-              <div>
-                <p className="text-xs font-bold text-slate-800">{label}</p>
-                <p className="text-xs text-slate-500">{desc}</p>
+      <Section title="6. Sécurité et garantie de protection des données">
+        <p className="text-slate-600 leading-relaxed mb-4">
+          La plateforme CIVICA met en œuvre une politique de sécurité rigoureuse dite de « défense en profondeur »
+          afin de garantir la confidentialité, l'intégrité et la disponibilité des données et pièces d'identité
+          transmises par les citoyens camerounais. Notre architecture technique repose sur plusieurs couches
+          de protection éprouvées :
+        </p>
+
+        <div className="space-y-4">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+            <div className="flex items-center gap-2.5">
+              <div className="h-8 w-8 bg-blue-100 text-blue-900 rounded-lg flex items-center justify-center shrink-0">
+                <Lock size={16} />
               </div>
+              <h3 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+                1. Hachage cryptographique et étanchéité des mots de passe (BCrypt)
+              </h3>
             </div>
-          ))}
+            <p className="text-xs text-slate-600 leading-relaxed pl-10">
+              Aucun mot de passe n'est jamais stocké en clair sur nos serveurs. Dès votre inscription, votre mot de passe
+              est transformé à l'aide de l'algorithme cryptographique <strong>BCrypt</strong>, intégrant un sel aléatoire
+              généré dynamiquement et un facteur de coût élevé. Ce procédé mathématique à sens unique rend toute tentative
+              de rétro-ingénierie, d'attaque par dictionnaire ou par tables arc-en-ciel (rainbow tables) techniquement
+              impossible, même pour les administrateurs du système.
+            </p>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+            <div className="flex items-center gap-2.5">
+              <div className="h-8 w-8 bg-blue-100 text-blue-900 rounded-lg flex items-center justify-center shrink-0">
+                <ShieldCheck size={16} />
+              </div>
+              <h3 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+                2. Authentification par jetons sécurisés (JSON Web Token — JWT)
+              </h3>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed pl-10">
+              La communication entre votre navigateur et l'API CIVICA est protégée par des jetons <strong>JWT signés
+              numériquement via HMAC-SHA256</strong> avec une clé secrète serveur hautement sécurisée. Chaque jeton intègre
+              une durée de validité stricte de <strong>24 heures</strong>, limitant drastiquement tout risque d'usurpation
+              en cas de compromission d'un terminal. Toute altération même minime du jeton côté client provoque sa révocation
+              immédiate et automatique par la passerelle de sécurité Spring Security.
+            </p>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+            <div className="flex items-center gap-2.5">
+              <div className="h-8 w-8 bg-blue-100 text-blue-900 rounded-lg flex items-center justify-center shrink-0">
+                <Eye size={16} />
+              </div>
+              <h3 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+                3. Surveillance proactive et alertes de connexion en temps réel
+              </h3>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed pl-10">
+              Afin de vous prémunir contre tout accès non sollicité, CIVICA dispose d'un système d'alerte automatisé.
+              À chaque ouverture de session réussie, une notification de sécurité asynchrone est immédiatement expédiée à votre
+              adresse email. Ce message détaille <strong>l'horodatage précis, l'adresse IP de provenance et l'environnement
+              technique (navigateur, système d'exploitation)</strong> utilisé. En cas d'activité inhabituelle, vous êtes alerté
+              en temps réel pour agir sans délai.
+            </p>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+            <div className="flex items-center gap-2.5">
+              <div className="h-8 w-8 bg-blue-100 text-blue-900 rounded-lg flex items-center justify-center shrink-0">
+                <Database size={16} />
+              </div>
+              <h3 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+                4. Cloisonnement et stockage sécurisé (PostgreSQL & Réseau Privé)
+              </h3>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed pl-10">
+              Toutes les données structurées des citoyens et l'historique d'audit des démarches sont centralisés au sein d'une
+              base relationnelle <strong>PostgreSQL</strong> déployée sur un réseau privé isolé, sans exposition directe à Internet.
+              L'accès aux données obéit au principe du moindre privilège (Role-Based Access Control - RBAC). Les pièces justificatives
+              numérisées (extraits d'acte de naissance, certificats) sont stockées dans un répertoire chiffré dont la consultation
+              est strictement restreinte aux seuls officiers et agents instructeurs habilités des administrations concernées (DGSN,
+              BUNEC, Greffes).
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-start gap-3">
+          <ShieldCheck size={18} className="shrink-0 text-emerald-700 mt-0.5" />
+          <p className="text-xs text-emerald-900 leading-relaxed">
+            <strong>Garantie de non-exploitation commerciale :</strong> Vos documents d'identité, coordonnées et requêtes
+            administratives ne font l'objet d'aucun profilage, revente ou transfert vers des tiers privés ou régies publicitaires.
+            Leur traitement est exclusivement destiné à l'accomplissement des services régaliens de l'État camerounais.
+          </p>
         </div>
       </Section>
 

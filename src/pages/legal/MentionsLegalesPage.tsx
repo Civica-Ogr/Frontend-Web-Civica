@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Scale, ArrowLeft, Building2, Code2, Server, Mail } from 'lucide-react';
+import { Scale, ArrowLeft, Building2, Server, Mail } from 'lucide-react';
 
 const Block: React.FC<{ title: string; icon: React.ReactNode; children: React.ReactNode }> = ({
   title,
@@ -59,34 +59,6 @@ export const MentionsLegalesPage: React.FC = () => {
             +237 6 72 60 13 11
           </a>
         </p>
-      </Block>
-
-      <Block title="Développement & Technologies" icon={<Code2 size={16} />}>
-        <p><strong>Architecture :</strong> Application web full-stack</p>
-        <div className="mt-2 space-y-2">
-          <div>
-            <p className="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-1">Backend</p>
-            <ul className="list-disc list-inside space-y-0.5 text-xs text-slate-500 ml-2">
-              <li>Java 21 — Spring Boot 3.3.5</li>
-              <li>Spring Security + JWT (authentification)</li>
-              <li>Spring Data JPA / Hibernate (ORM)</li>
-              <li>Flyway (migrations de base de données)</li>
-              <li>JavaMailSender — SMTP Gmail (notifications)</li>
-              <li>Patterns GoF : State, Chain of Responsibility, Adapter</li>
-            </ul>
-          </div>
-          <div>
-            <p className="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-1">Frontend</p>
-            <ul className="list-disc list-inside space-y-0.5 text-xs text-slate-500 ml-2">
-              <li>React 18 + TypeScript</li>
-              <li>Vite 5 (bundler)</li>
-              <li>Tailwind CSS 3 (design system)</li>
-              <li>React Router v6 (navigation)</li>
-              <li>Axios (client HTTP)</li>
-              <li>Lucide React (icônes)</li>
-            </ul>
-          </div>
-        </div>
       </Block>
 
       <Block title="Hébergement & Infrastructure" icon={<Server size={16} />}>

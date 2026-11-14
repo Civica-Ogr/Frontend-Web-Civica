@@ -3,35 +3,35 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, Lock, Eye, Database, AlertCircle, ArrowLeft } from 'lucide-react';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <section className="space-y-3">
-    <h2 className="text-lg font-black text-blue-900 border-l-4 border-blue-900 pl-3">{title}</h2>
-    <div className="text-sm text-slate-600 leading-relaxed space-y-2">{children}</div>
+  <section className="space-y-4">
+    <h2 className="text-xl font-black text-blue-900 border-l-4 border-blue-900 pl-3">{title}</h2>
+    <div className="text-base text-slate-700 leading-relaxed space-y-3">{children}</div>
   </section>
 );
 
 export const ConfidentialitePage: React.FC = () => {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12 sm:px-6 space-y-10">
+    <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 space-y-12">
       {/* En-tête */}
       <div className="space-y-4">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-900 transition-colors">
-          <ArrowLeft size={14} /> Retour à l'accueil
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-900 transition-colors font-medium">
+          <ArrowLeft size={16} /> Retour à l'accueil
         </Link>
         <div className="flex items-start gap-4">
-          <div className="h-12 w-12 shrink-0 bg-blue-50 text-blue-900 rounded-2xl flex items-center justify-center">
-            <ShieldCheck size={24} />
+          <div className="h-14 w-14 shrink-0 bg-blue-50 text-blue-900 rounded-2xl flex items-center justify-center">
+            <ShieldCheck size={28} />
           </div>
           <div>
-            <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
               Politique de Confidentialité
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-sm text-slate-500 mt-1">
               Dernière mise à jour : 14 novembre 2026 — Version 1.0
             </p>
           </div>
         </div>
 
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-800 leading-relaxed">
+        <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5 text-base text-blue-900 leading-relaxed">
           La présente politique décrit la manière dont la plateforme <strong>CIVICA</strong>
           collecte, utilise, stocke et protège les données personnelles des citoyens
           de la République du Cameroun dans le cadre de la dématérialisation des démarches administratives.
@@ -85,11 +85,11 @@ export const ConfidentialitePage: React.FC = () => {
 
       <Section title="5. Conservation des données">
         <div className="overflow-x-auto">
-          <table className="w-full text-xs border border-slate-200 rounded-xl overflow-hidden">
-            <thead className="bg-slate-100 text-slate-700">
+          <table className="w-full text-sm border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <thead className="bg-slate-100 text-slate-800">
               <tr>
-                <th className="text-left px-4 py-2 font-semibold">Type de données</th>
-                <th className="text-left px-4 py-2 font-semibold">Durée de conservation</th>
+                <th className="text-left px-5 py-3 font-bold">Type de données</th>
+                <th className="text-left px-5 py-3 font-bold">Durée de conservation</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -101,8 +101,8 @@ export const ConfidentialitePage: React.FC = () => {
                 ['Logs de connexion', '12 mois glissants'],
               ].map(([type, durée]) => (
                 <tr key={type} className="bg-white">
-                  <td className="px-4 py-2 text-slate-700">{type}</td>
-                  <td className="px-4 py-2 text-slate-600">{durée}</td>
+                  <td className="px-5 py-3 font-medium text-slate-800">{type}</td>
+                  <td className="px-5 py-3 text-slate-600">{durée}</td>
                 </tr>
               ))}
             </tbody>
@@ -111,7 +111,7 @@ export const ConfidentialitePage: React.FC = () => {
       </Section>
 
       <Section title="6. Sécurité et garantie de protection des données">
-        <p className="text-slate-600 leading-relaxed mb-4">
+        <p className="text-base text-slate-700 leading-relaxed mb-4">
           La plateforme CIVICA met en œuvre une politique de sécurité rigoureuse dite de « défense en profondeur »
           afin de garantir la confidentialité, l'intégrité et la disponibilité des données et pièces d'identité
           transmises par les citoyens camerounais. Notre architecture technique repose sur plusieurs couches
@@ -119,16 +119,16 @@ export const ConfidentialitePage: React.FC = () => {
         </p>
 
         <div className="space-y-4">
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 bg-blue-100 text-blue-900 rounded-lg flex items-center justify-center shrink-0">
-                <Lock size={16} />
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-2.5">
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 bg-blue-100 text-blue-900 rounded-xl flex items-center justify-center shrink-0">
+                <Lock size={18} />
               </div>
-              <h3 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+              <h3 className="text-base font-bold text-slate-900 uppercase tracking-wide">
                 1. Hachage cryptographique et étanchéité des mots de passe (BCrypt)
               </h3>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed pl-10">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed pl-12">
               Aucun mot de passe n'est jamais stocké en clair sur nos serveurs. Dès votre inscription, votre mot de passe
               est transformé à l'aide de l'algorithme cryptographique <strong>BCrypt</strong>, intégrant un sel aléatoire
               généré dynamiquement et un facteur de coût élevé. Ce procédé mathématique à sens unique rend toute tentative
@@ -137,16 +137,16 @@ export const ConfidentialitePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 bg-blue-100 text-blue-900 rounded-lg flex items-center justify-center shrink-0">
-                <ShieldCheck size={16} />
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-2.5">
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 bg-blue-100 text-blue-900 rounded-xl flex items-center justify-center shrink-0">
+                <ShieldCheck size={18} />
               </div>
-              <h3 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+              <h3 className="text-base font-bold text-slate-900 uppercase tracking-wide">
                 2. Authentification par jetons sécurisés (JSON Web Token — JWT)
               </h3>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed pl-10">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed pl-12">
               La communication entre votre navigateur et l'API CIVICA est protégée par des jetons <strong>JWT signés
               numériquement via HMAC-SHA256</strong> avec une clé secrète serveur hautement sécurisée. Chaque jeton intègre
               une durée de validité stricte de <strong>24 heures</strong>, limitant drastiquement tout risque d'usurpation
@@ -155,16 +155,16 @@ export const ConfidentialitePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 bg-blue-100 text-blue-900 rounded-lg flex items-center justify-center shrink-0">
-                <Eye size={16} />
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-2.5">
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 bg-blue-100 text-blue-900 rounded-xl flex items-center justify-center shrink-0">
+                <Eye size={18} />
               </div>
-              <h3 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+              <h3 className="text-base font-bold text-slate-900 uppercase tracking-wide">
                 3. Surveillance proactive et alertes de connexion en temps réel
               </h3>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed pl-10">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed pl-12">
               Afin de vous prémunir contre tout accès non sollicité, CIVICA dispose d'un système d'alerte automatisé.
               À chaque ouverture de session réussie, une notification de sécurité asynchrone est immédiatement expédiée à votre
               adresse email. Ce message détaille <strong>l'horodatage précis, l'adresse IP de provenance et l'environnement
@@ -173,16 +173,16 @@ export const ConfidentialitePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 bg-blue-100 text-blue-900 rounded-lg flex items-center justify-center shrink-0">
-                <Database size={16} />
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-2.5">
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 bg-blue-100 text-blue-900 rounded-xl flex items-center justify-center shrink-0">
+                <Database size={18} />
               </div>
-              <h3 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+              <h3 className="text-base font-bold text-slate-900 uppercase tracking-wide">
                 4. Cloisonnement et stockage sécurisé (PostgreSQL & Réseau Privé)
               </h3>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed pl-10">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed pl-12">
               Toutes les données structurées des citoyens et l'historique d'audit des démarches sont centralisés au sein d'une
               base relationnelle <strong>PostgreSQL</strong> déployée sur un réseau privé isolé, sans exposition directe à Internet.
               L'accès aux données obéit au principe du moindre privilège (Role-Based Access Control - RBAC). Les pièces justificatives
@@ -193,9 +193,9 @@ export const ConfidentialitePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-start gap-3">
-          <ShieldCheck size={18} className="shrink-0 text-emerald-700 mt-0.5" />
-          <p className="text-xs text-emerald-900 leading-relaxed">
+        <div className="mt-4 p-5 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-start gap-3.5">
+          <ShieldCheck size={20} className="shrink-0 text-emerald-700 mt-0.5" />
+          <p className="text-sm text-emerald-900 leading-relaxed">
             <strong>Garantie de non-exploitation commerciale :</strong> Vos documents d'identité, coordonnées et requêtes
             administratives ne font l'objet d'aucun profilage, revente ou transfert vers des tiers privés ou régies publicitaires.
             Leur traitement est exclusivement destiné à l'accomplissement des services régaliens de l'État camerounais.
@@ -229,9 +229,9 @@ export const ConfidentialitePage: React.FC = () => {
         </p>
       </Section>
 
-      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
-        <AlertCircle size={16} className="shrink-0 text-amber-700 mt-0.5" />
-        <p className="text-xs text-amber-800 leading-relaxed">
+      <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-3.5">
+        <AlertCircle size={20} className="shrink-0 text-amber-700 mt-0.5" />
+        <p className="text-sm text-amber-900 leading-relaxed">
           Cette politique de confidentialité est susceptible d'être mise à jour. En cas de modification
           substantielle, les utilisateurs seront informés par email. La date de dernière mise à jour
           est toujours indiquée en en-tête de ce document.

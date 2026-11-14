@@ -18,28 +18,28 @@ const CookieToggle: React.FC<CookieToggleProps> = ({
   const [enabled, setEnabled] = useState(defaultOn || forced);
 
   return (
-    <div className="flex items-start justify-between gap-4 py-4 border-b border-slate-100 last:border-0">
-      <div className="space-y-1">
+    <div className="flex items-start justify-between gap-4 py-5 border-b border-slate-100 last:border-0">
+      <div className="space-y-1.5">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-bold text-slate-800">{label}</span>
+          <span className="text-base font-bold text-slate-800">{label}</span>
           {forced && (
-            <span className="text-[10px] font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded">
+            <span className="text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
               Obligatoire
             </span>
           )}
         </div>
-        <p className="text-xs text-slate-500 leading-relaxed">{description}</p>
+        <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
       </div>
       <button
         onClick={() => !forced && setEnabled(!enabled)}
         disabled={forced}
-        className="shrink-0 mt-0.5"
+        className="shrink-0 mt-1"
         aria-label={`${enabled ? 'Désactiver' : 'Activer'} les cookies ${label}`}
       >
         {enabled ? (
-          <ToggleRight size={28} className={forced ? 'text-slate-400' : 'text-blue-900'} />
+          <ToggleRight size={32} className={forced ? 'text-slate-400' : 'text-blue-900'} />
         ) : (
-          <ToggleLeft size={28} className="text-slate-300" />
+          <ToggleLeft size={32} className="text-slate-300" />
         )}
       </button>
     </div>
@@ -113,21 +113,21 @@ const COOKIE_CATEGORIES = [
 
 export const CookiesPage: React.FC = () => {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12 sm:px-6 space-y-10">
+    <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 space-y-12">
       {/* En-tête */}
       <div className="space-y-4">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-900 transition-colors">
-          <ArrowLeft size={14} /> Retour à l'accueil
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-900 transition-colors font-medium">
+          <ArrowLeft size={16} /> Retour à l'accueil
         </Link>
         <div className="flex items-start gap-4">
-          <div className="h-12 w-12 shrink-0 bg-amber-50 text-amber-700 rounded-2xl flex items-center justify-center">
-            <Cookie size={24} />
+          <div className="h-14 w-14 shrink-0 bg-amber-50 text-amber-700 rounded-2xl flex items-center justify-center">
+            <Cookie size={28} />
           </div>
           <div>
-            <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
               Gestion des Cookies
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-sm text-slate-500 mt-1">
               Dernière mise à jour : 14 novembre 2026
             </p>
           </div>
@@ -135,7 +135,7 @@ export const CookiesPage: React.FC = () => {
       </div>
 
       {/* Introduction */}
-      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-sm text-slate-700 leading-relaxed space-y-2">
+      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-base text-slate-800 leading-relaxed space-y-3">
         <p>
           La plateforme CIVICA utilise des cookies et technologies similaires (localStorage)
           pour assurer son bon fonctionnement, mémoriser vos préférences et améliorer votre
@@ -150,13 +150,13 @@ export const CookiesPage: React.FC = () => {
 
       {/* Qu'est-ce qu'un cookie */}
       <div className="space-y-3">
-        <h2 className="text-lg font-black text-slate-900">Qu'est-ce qu'un cookie ?</h2>
-        <p className="text-sm text-slate-600 leading-relaxed">
+        <h2 className="text-xl font-black text-slate-900">Qu'est-ce qu'un cookie ?</h2>
+        <p className="text-base text-slate-700 leading-relaxed">
           Un cookie est un petit fichier de données stocké par votre navigateur sur votre
           appareil lorsque vous visitez un site web. Il permet au site de mémoriser des
           informations sur votre visite pour améliorer votre expérience.
         </p>
-        <p className="text-sm text-slate-600 leading-relaxed">
+        <p className="text-base text-slate-700 leading-relaxed">
           CIVICA utilise principalement le <strong>localStorage</strong> de votre navigateur
           (mécanisme similaire aux cookies) pour stocker votre token d'authentification JWT
           de manière sécurisée côté client.
@@ -165,15 +165,15 @@ export const CookiesPage: React.FC = () => {
 
       {/* Catégories et toggles */}
       <div className="space-y-6">
-        <h2 className="text-lg font-black text-slate-900">Gérez vos préférences</h2>
+        <h2 className="text-xl font-black text-slate-900">Gérez vos préférences</h2>
 
         {COOKIE_CATEGORIES.map(({ id, title, icon: Icon, color, bg, items }) => (
-          <div key={id} className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <div className={`${bg} border-b border-slate-200 px-5 py-3 flex items-center gap-2`}>
-              <Icon size={16} className={color} />
-              <h3 className={`text-sm font-bold ${color}`}>{title}</h3>
+          <div key={id} className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+            <div className={`${bg} border-b border-slate-200 px-6 py-4 flex items-center gap-3`}>
+              <Icon size={18} className={color} />
+              <h3 className={`text-base font-bold ${color}`}>{title}</h3>
             </div>
-            <div className="px-5">
+            <div className="px-6">
               {items.map((item) => (
                 <CookieToggle key={item.label} {...item} />
               ))}
@@ -184,13 +184,13 @@ export const CookiesPage: React.FC = () => {
 
       {/* Comment refuser */}
       <div className="space-y-3">
-        <h2 className="text-lg font-black text-slate-900">Refuser ou supprimer les cookies</h2>
-        <p className="text-sm text-slate-600 leading-relaxed">
+        <h2 className="text-xl font-black text-slate-900">Refuser ou supprimer les cookies</h2>
+        <p className="text-base text-slate-700 leading-relaxed">
           Vous pouvez à tout moment refuser les cookies non essentiels via les toggles
           ci-dessus. Vous pouvez également effacer manuellement les données stockées en
           utilisant les outils de développement de votre navigateur :
         </p>
-        <ul className="text-sm text-slate-600 space-y-1 ml-4 list-disc">
+        <ul className="text-base text-slate-700 space-y-2 ml-5 list-disc">
           <li><strong>Chrome/Chromium :</strong> F12 → Application → Local Storage → civica</li>
           <li><strong>Firefox :</strong> F12 → Stockage → Stockage local → civica</li>
           <li><strong>Safari :</strong> Préférences → Confidentialité → Gérer les données de sites</li>
@@ -201,12 +201,12 @@ export const CookiesPage: React.FC = () => {
       </div>
 
       {/* Liens légaux */}
-      <div className="border-t border-slate-200 pt-6 flex flex-wrap gap-3 justify-between items-center text-xs text-slate-500">
+      <div className="border-t border-slate-200 pt-6 flex flex-wrap gap-4 justify-between items-center text-sm text-slate-500">
         <span>CIVICA Politique Cookies v1.0 — 14 novembre 2026</span>
-        <div className="flex gap-4">
-          <Link to="/confidentialite" className="hover:text-blue-900 transition-colors underline">Confidentialité</Link>
-          <Link to="/cgu" className="hover:text-blue-900 transition-colors underline">CGU</Link>
-          <Link to="/support" className="hover:text-blue-900 transition-colors underline">Support</Link>
+        <div className="flex gap-5">
+          <Link to="/confidentialite" className="hover:text-blue-900 transition-colors underline font-medium">Confidentialité</Link>
+          <Link to="/cgu" className="hover:text-blue-900 transition-colors underline font-medium">CGU</Link>
+          <Link to="/support" className="hover:text-blue-900 transition-colors underline font-medium">Support</Link>
         </div>
       </div>
     </div>

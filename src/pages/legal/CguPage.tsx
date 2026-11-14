@@ -7,12 +7,12 @@ const Article: React.FC<{ num: number; title: string; children: React.ReactNode 
   title,
   children,
 }) => (
-  <article className="space-y-3">
-    <h2 className="text-base font-black text-slate-900">
+  <article className="space-y-3 pt-6 first:pt-0">
+    <h2 className="text-lg font-black text-slate-900">
       <span className="text-blue-900 mr-2">Art. {num}.</span>
       {title}
     </h2>
-    <div className="text-sm text-slate-600 leading-relaxed space-y-2 pl-4 border-l-2 border-slate-200">
+    <div className="text-base text-slate-700 leading-relaxed space-y-3 pl-5 border-l-2 border-blue-900/30">
       {children}
     </div>
   </article>
@@ -20,27 +20,27 @@ const Article: React.FC<{ num: number; title: string; children: React.ReactNode 
 
 export const CguPage: React.FC = () => {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12 sm:px-6 space-y-10">
+    <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 space-y-12">
       {/* En-tête */}
       <div className="space-y-4">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-900 transition-colors">
-          <ArrowLeft size={14} /> Retour à l'accueil
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-900 transition-colors font-medium">
+          <ArrowLeft size={16} /> Retour à l'accueil
         </Link>
         <div className="flex items-start gap-4">
-          <div className="h-12 w-12 shrink-0 bg-blue-50 text-blue-900 rounded-2xl flex items-center justify-center">
-            <FileText size={24} />
+          <div className="h-14 w-14 shrink-0 bg-blue-50 text-blue-900 rounded-2xl flex items-center justify-center">
+            <FileText size={28} />
           </div>
           <div>
-            <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
               Conditions Générales d'Utilisation
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-sm text-slate-500 mt-1">
               Version 1.0 — En vigueur depuis le 14 novembre 2026
             </p>
           </div>
         </div>
 
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-base text-slate-800 leading-relaxed">
           Les présentes Conditions Générales d'Utilisation (CGU) régissent l'accès et l'utilisation
           de la plateforme <strong>CIVICA</strong>, service public numérique de dématérialisation
           des démarches administratives de la République du Cameroun. L'accès à la plateforme
@@ -192,12 +192,12 @@ export const CguPage: React.FC = () => {
         </Article>
       </div>
 
-      <div className="border-t border-slate-200 pt-6 flex flex-wrap gap-3 justify-between items-center text-xs text-slate-500">
+      <div className="border-t border-slate-200 pt-6 flex flex-wrap gap-4 justify-between items-center text-sm text-slate-500">
         <span>CIVICA CGU v1.0 — 14 novembre 2026</span>
-        <div className="flex gap-4">
-          <Link to="/confidentialite" className="hover:text-blue-900 transition-colors underline">Confidentialité</Link>
-          <Link to="/mentions-legales" className="hover:text-blue-900 transition-colors underline">Mentions légales</Link>
-          <Link to="/support" className="hover:text-blue-900 transition-colors underline">Support</Link>
+        <div className="flex gap-5">
+          <Link to="/confidentialite" className="hover:text-blue-900 transition-colors underline font-medium">Confidentialité</Link>
+          <Link to="/mentions-legales" className="hover:text-blue-900 transition-colors underline font-medium">Mentions légales</Link>
+          <Link to="/support" className="hover:text-blue-900 transition-colors underline font-medium">Support</Link>
         </div>
       </div>
     </div>

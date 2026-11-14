@@ -59,21 +59,21 @@ const FAQ_ITEMS = [
 const FaqItem: React.FC<{ q: string; a: string }> = ({ q, a }) => {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border border-slate-200 rounded-xl overflow-hidden">
+    <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left bg-white hover:bg-slate-50 transition-colors"
+        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-white hover:bg-slate-50 transition-colors"
       >
-        <span className="text-sm font-semibold text-slate-800">{q}</span>
+        <span className="text-base font-bold text-slate-900">{q}</span>
         {open ? (
-          <ChevronUp size={16} className="shrink-0 text-blue-900" />
+          <ChevronUp size={18} className="shrink-0 text-blue-900" />
         ) : (
-          <ChevronDown size={16} className="shrink-0 text-slate-400" />
+          <ChevronDown size={18} className="shrink-0 text-slate-400" />
         )}
       </button>
       {open && (
-        <div className="px-5 pb-5 pt-1 bg-white border-t border-slate-100">
-          <p className="text-sm text-slate-600 leading-relaxed">{a}</p>
+        <div className="px-6 pb-6 pt-2 bg-white border-t border-slate-100">
+          <p className="text-base text-slate-700 leading-relaxed">{a}</p>
         </div>
       )}
     </div>
@@ -84,31 +84,31 @@ export const SupportPage: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 space-y-12">
       {/* En-tête */}
-      <div className="text-center space-y-3">
-        <div className="h-14 w-14 mx-auto bg-blue-50 text-blue-900 rounded-2xl flex items-center justify-center">
-          <HelpCircle size={28} />
+      <div className="text-center space-y-4">
+        <div className="h-16 w-16 mx-auto bg-blue-50 text-blue-900 rounded-2xl flex items-center justify-center">
+          <HelpCircle size={32} />
         </div>
-        <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
           Centre d'aide et Support
         </h1>
-        <p className="text-sm text-slate-500 max-w-xl mx-auto leading-relaxed">
+        <p className="text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
           Trouvez des réponses à vos questions sur l'utilisation de la plateforme CIVICA
           ou contactez notre équipe d'assistance citoyenne.
         </p>
       </div>
 
       {/* Canaux de contact */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <a
           href="mailto:civika.contact@gmail.com"
-          className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-blue-900 hover:shadow-md transition-all group"
+          className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-blue-900 hover:shadow-md transition-all group shadow-sm"
         >
-          <div className="h-11 w-11 bg-blue-50 text-blue-900 rounded-xl flex items-center justify-center group-hover:bg-blue-900 group-hover:text-white transition-colors">
-            <Mail size={20} />
+          <div className="h-12 w-12 bg-blue-50 text-blue-900 rounded-xl flex items-center justify-center group-hover:bg-blue-900 group-hover:text-white transition-colors">
+            <Mail size={22} />
           </div>
           <div className="text-center">
-            <p className="text-xs font-bold text-slate-800 uppercase tracking-wider">Email</p>
-            <p className="text-xs text-slate-500 mt-0.5">civika.contact@gmail.com</p>
+            <p className="text-xs font-bold text-slate-800 uppercase tracking-wider">Email Officiel</p>
+            <p className="text-sm font-medium text-slate-600 mt-1">civika.contact@gmail.com</p>
           </div>
         </a>
 
@@ -116,14 +116,14 @@ export const SupportPage: React.FC = () => {
           href="https://wa.me/237696731837"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-green-600 hover:shadow-md transition-all group"
+          className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-green-600 hover:shadow-md transition-all group shadow-sm"
         >
-          <div className="h-11 w-11 bg-emerald-50 text-emerald-700 rounded-xl flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-            <MessageCircle size={20} />
+          <div className="h-12 w-12 bg-emerald-50 text-emerald-700 rounded-xl flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+            <MessageCircle size={22} />
           </div>
           <div className="text-center">
-            <p className="text-xs font-bold text-slate-800 uppercase tracking-wider">WhatsApp</p>
-            <p className="text-xs text-slate-500 mt-0.5">+237 6 96 73 18 37</p>
+            <p className="text-xs font-bold text-slate-800 uppercase tracking-wider">WhatsApp 1</p>
+            <p className="text-sm font-medium text-slate-600 mt-1">+237 6 96 73 18 37</p>
           </div>
         </a>
 
@@ -131,33 +131,33 @@ export const SupportPage: React.FC = () => {
           href="https://wa.me/237672601311"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-green-600 hover:shadow-md transition-all group"
+          className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-green-600 hover:shadow-md transition-all group shadow-sm"
         >
-          <div className="h-11 w-11 bg-emerald-50 text-emerald-700 rounded-xl flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-            <MessageCircle size={20} />
+          <div className="h-12 w-12 bg-emerald-50 text-emerald-700 rounded-xl flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+            <MessageCircle size={22} />
           </div>
           <div className="text-center">
-            <p className="text-xs font-bold text-slate-800 uppercase tracking-wider">WhatsApp</p>
-            <p className="text-xs text-slate-500 mt-0.5">+237 6 72 60 13 11</p>
+            <p className="text-xs font-bold text-slate-800 uppercase tracking-wider">WhatsApp 2</p>
+            <p className="text-sm font-medium text-slate-600 mt-1">+237 6 72 60 13 11</p>
           </div>
         </a>
       </div>
 
       {/* Horaires */}
-      <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-3">
-        <Clock size={18} className="shrink-0 text-amber-700 mt-0.5" />
-        <div className="text-sm text-amber-800 space-y-0.5">
+      <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 flex items-start gap-4">
+        <Clock size={22} className="shrink-0 text-amber-700 mt-0.5" />
+        <div className="text-base text-amber-900 space-y-1">
           <p className="font-bold">Horaires de disponibilité du support</p>
           <p>Lundi – Vendredi : 07h30 – 15h30 (heure de Yaoundé, WAT)</p>
-          <p className="text-xs text-amber-700">Les demandes reçues hors horaires seront traitées le prochain jour ouvrable.</p>
+          <p className="text-sm text-amber-800">Les demandes reçues hors horaires seront traitées dès le prochain jour ouvrable.</p>
         </div>
       </div>
 
       {/* FAQ */}
       <div className="space-y-4">
         <div className="flex items-center gap-2 mb-2">
-          <Search size={16} className="text-blue-900" />
-          <h2 className="text-lg font-black text-slate-900">Questions fréquentes</h2>
+          <Search size={20} className="text-blue-900" />
+          <h2 className="text-xl font-black text-slate-900">Questions fréquentes</h2>
         </div>
         <div className="space-y-3">
           {FAQ_ITEMS.map((item, i) => (
@@ -167,30 +167,30 @@ export const SupportPage: React.FC = () => {
       </div>
 
       {/* Liens utiles */}
-      <div className="bg-blue-900 rounded-2xl p-6 text-white">
-        <div className="flex items-center gap-2 mb-4">
-          <FileText size={18} />
-          <h3 className="font-bold text-sm uppercase tracking-wider">Liens utiles</h3>
+      <div className="bg-blue-900 rounded-2xl p-7 text-white shadow-sm">
+        <div className="flex items-center gap-2.5 mb-5">
+          <FileText size={20} />
+          <h3 className="font-bold text-base uppercase tracking-wider">Liens utiles</h3>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-          <Link to="/cgu" className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors">
-            <ArrowRight size={14} /> Conditions générales d'utilisation
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-base">
+          <Link to="/cgu" className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors font-medium">
+            <ArrowRight size={16} /> Conditions générales d'utilisation
           </Link>
-          <Link to="/confidentialite" className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors">
-            <ArrowRight size={14} /> Politique de confidentialité
+          <Link to="/confidentialite" className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors font-medium">
+            <ArrowRight size={16} /> Politique de confidentialité
           </Link>
-          <Link to="/mentions-legales" className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors">
-            <ArrowRight size={14} /> Mentions légales
+          <Link to="/mentions-legales" className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors font-medium">
+            <ArrowRight size={16} /> Mentions légales
           </Link>
-          <Link to="/cookies" className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors">
-            <ArrowRight size={14} /> Gestion des cookies
+          <Link to="/cookies" className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors font-medium">
+            <ArrowRight size={16} /> Gestion des cookies
           </Link>
         </div>
       </div>
 
       {/* Sécurité */}
-      <div className="flex items-center gap-3 text-xs text-slate-500 justify-center">
-        <ShieldCheck size={14} className="text-emerald-600" />
+      <div className="flex items-center gap-3 text-sm text-slate-500 justify-center">
+        <ShieldCheck size={16} className="text-emerald-600 shrink-0" />
         <span>CIVICA est une plateforme sécurisée. Ne communiquez jamais votre mot de passe à quiconque, y compris notre équipe de support.</span>
       </div>
     </div>

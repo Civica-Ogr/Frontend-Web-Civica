@@ -7,30 +7,30 @@ const Block: React.FC<{ title: string; icon: React.ReactNode; children: React.Re
   icon,
   children,
 }) => (
-  <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-    <div className="bg-slate-50 border-b border-slate-200 px-5 py-3 flex items-center gap-2">
+  <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+    <div className="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-3">
       <span className="text-blue-900">{icon}</span>
-      <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">{title}</h2>
+      <h2 className="text-base font-bold text-slate-800 uppercase tracking-wider">{title}</h2>
     </div>
-    <div className="px-5 py-4 text-sm text-slate-600 leading-relaxed space-y-1.5">{children}</div>
+    <div className="px-6 py-5 text-base text-slate-700 leading-relaxed space-y-3">{children}</div>
   </div>
 );
 
 export const MentionsLegalesPage: React.FC = () => {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12 sm:px-6 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 space-y-10">
       {/* En-tête */}
       <div className="space-y-4">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-900 transition-colors">
-          <ArrowLeft size={14} /> Retour à l'accueil
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-900 transition-colors font-medium">
+          <ArrowLeft size={16} /> Retour à l'accueil
         </Link>
         <div className="flex items-start gap-4">
-          <div className="h-12 w-12 shrink-0 bg-blue-50 text-blue-900 rounded-2xl flex items-center justify-center">
-            <Scale size={24} />
+          <div className="h-14 w-14 shrink-0 bg-blue-50 text-blue-900 rounded-2xl flex items-center justify-center">
+            <Scale size={28} />
           </div>
           <div>
-            <h1 className="text-3xl font-black text-slate-900 tracking-tight">Mentions Légales</h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Mentions Légales</h1>
+            <p className="text-sm text-slate-500 mt-1">
               Conformément aux obligations légales applicables en République du Cameroun
             </p>
           </div>
@@ -131,9 +131,9 @@ export const MentionsLegalesPage: React.FC = () => {
         </a>
       </Block>
 
-      <p className="text-center text-xs text-slate-400">
+      <p className="text-center text-sm text-slate-500">
         CIVICA &copy; 2026 — INF4027 Génie Logiciel · Université de Yaoundé I ·{' '}
-        <span className="font-semibold">Paix — Travail — Patrie</span>
+        <span className="font-semibold text-slate-600">Paix — Travail — Patrie</span>
       </p>
     </div>
   );

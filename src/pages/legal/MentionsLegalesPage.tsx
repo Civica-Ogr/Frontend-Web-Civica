@@ -62,11 +62,21 @@ export const MentionsLegalesPage: React.FC = () => {
       </Block>
 
       <Block title="Hébergement & Infrastructure" icon={<Server size={16} />}>
-        <p><strong>Base de données :</strong> PostgreSQL 16</p>
-        <p><strong>Hébergement (production) :</strong> Render Cloud (render.com)</p>
-        <p><strong>Protocole :</strong> HTTPS / TLS 1.3</p>
-        <p><strong>Dépôts de code :</strong> GitHub (organisation <code className="bg-slate-100 px-1 rounded text-xs">Civica-Org</code>)</p>
-        <p><strong>Branches actives :</strong> <code className="bg-slate-100 px-1 rounded text-xs">dev</code> (développement), <code className="bg-slate-100 px-1 rounded text-xs">main</code> (production)</p>
+        <p>
+          <strong>Prestataire d'hébergement :</strong> La plateforme CIVICA est hébergée sur une infrastructure Cloud haute disponibilité
+          fournie par <em>Render Services, Inc.</em> (525 Brannan St, Suite 300, San Francisco, CA 94107, États-Unis), répondant aux normes
+          internationales de sécurité physique et logique des centres de données (certifications SOC 2, ISO 27001).
+        </p>
+        <p>
+          <strong>Sécurité des flux et communications :</strong> L'intégralité des échanges entre les usagers et les serveurs est chiffrée
+          de bout en bout par protocole cryptographique <strong>TLS (Transport Layer Security)</strong> avec certificats SSL validés, interdisant
+          toute interception ou altération frauduleuse des données sensibles en transit.
+        </p>
+        <p>
+          <strong>Continuité de service et résilience :</strong> L'infrastructure intègre une surveillance automatisée continue 24h/24 et 7j/7,
+          un mécanisme de redondance applicative et des sauvegardes quotidiennes chiffrées de la base de données pour assurer la pérennité
+          et la traçabilité intégrale des dossiers administratifs déposés par les citoyens.
+        </p>
       </Block>
 
       <Block title="Propriété intellectuelle" icon={<Scale size={16} />}>

@@ -8,6 +8,11 @@ import { MesDossiersPage } from './pages/MesDossiersPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { VerifyEmailPage } from './pages/VerifyEmailPage';
+import { SupportPage } from './pages/legal/SupportPage';
+import { ConfidentialitePage } from './pages/legal/ConfidentialitePage';
+import { MentionsLegalesPage } from './pages/legal/MentionsLegalesPage';
+import { CguPage } from './pages/legal/CguPage';
+import { CookiesPage } from './pages/legal/CookiesPage';
 
 export default function App() {
   return (
@@ -25,6 +30,12 @@ export default function App() {
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/verify-email" element={<VerifyEmailPage />} />
+              {/* Pages légales */}
+              <Route path="/support" element={<SupportPage />} />
+              <Route path="/confidentialite" element={<ConfidentialitePage />} />
+              <Route path="/mentions-legales" element={<MentionsLegalesPage />} />
+              <Route path="/cgu" element={<CguPage />} />
+              <Route path="/cookies" element={<CookiesPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>

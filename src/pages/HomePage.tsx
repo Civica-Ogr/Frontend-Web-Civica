@@ -14,6 +14,12 @@ import {
   Lock,
   PlusCircle,
   Scale,
+  UploadCloud,
+  HelpCircle,
+  MapPin,
+  Award,
+  MessageCircle,
+  FileCheck,
 } from 'lucide-react';
 import { CardSkeleton } from '../components/common/Skeleton';
 
@@ -438,6 +444,239 @@ export const HomePage: React.FC = () => {
                   <span>Suivre une demande existante</span>
                 </Link>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── SECTION 1 : COMMENT ÇA MARCHE (PARCOURS EN 4 ÉTAPES) ─── */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-900 border border-blue-200 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+              <span>Procédure Simplifiée</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+              Comment fonctionne CIVICA ?
+            </h2>
+            <p className="text-base text-slate-600 leading-relaxed">
+              Un parcours 100% digitalisé conçu pour tous les citoyens camerounais, de la demande jusqu'à la délivrance du document.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+            {/* Étape 1 */}
+            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between space-y-4 group">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-900 flex items-center justify-center font-bold">
+                    <FileText size={22} />
+                  </div>
+                  <span className="text-3xl font-black text-slate-200 group-hover:text-blue-900 transition-colors">01</span>
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Choisissez votre Démarche</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Sélectionnez le document désiré (CNI, Acte de Naissance, Casier Judiciaire) et consultez la liste officielle des pièces requises.
+                </p>
+              </div>
+              <div className="pt-2 text-xs font-semibold text-blue-900 flex items-center gap-1">
+                <span>Sans déplacement</span>
+              </div>
+            </div>
+
+            {/* Étape 2 */}
+            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between space-y-4 group">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="h-12 w-12 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold">
+                    <UploadCloud size={22} />
+                  </div>
+                  <span className="text-3xl font-black text-slate-200 group-hover:text-emerald-700 transition-colors">02</span>
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Téléversez vos Pièces</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Photographiez ou numérisez vos documents avec votre téléphone et remplissez les formulaires guidés étape par étape.
+                </p>
+              </div>
+              <div className="pt-2 text-xs font-semibold text-emerald-700 flex items-center gap-1">
+                <span>Contrôle de format automatique</span>
+              </div>
+            </div>
+
+            {/* Étape 3 */}
+            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between space-y-4 group">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="h-12 w-12 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center font-bold">
+                    <Building2 size={22} />
+                  </div>
+                  <span className="text-3xl font-black text-slate-200 group-hover:text-amber-700 transition-colors">03</span>
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Instruction Républicaine</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Votre dossier est instruit en toute conformité par les agents assermentés de la DGSN, des mairies ou du Greffe territorial.
+                </p>
+              </div>
+              <div className="pt-2 text-xs font-semibold text-amber-800 flex items-center gap-1">
+                <span>Traçabilité horodatée</span>
+              </div>
+            </div>
+
+            {/* Étape 4 */}
+            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between space-y-4 group">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="h-12 w-12 rounded-2xl bg-blue-900 text-white flex items-center justify-center font-bold">
+                    <FileCheck size={22} />
+                  </div>
+                  <span className="text-3xl font-black text-slate-200 group-hover:text-blue-900 transition-colors">04</span>
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Retrait &amp; Notification</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Recevez une alerte email et SMS dès la signature. Retirez votre document original en guichet prioritaire ou téléchargez l'extrait certifié.
+                </p>
+              </div>
+              <div className="pt-2 text-xs font-semibold text-blue-900 flex items-center gap-1">
+                <span>Notification en temps réel</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── SECTION 2 : CHIFFRES CLÉS & COUVERTURE NATIONALE ─── */}
+        <section className="bg-gradient-to-r from-blue-900 via-slate-900 to-blue-950 text-white py-14 px-4 sm:px-6 lg:px-8 rounded-3xl max-w-7xl mx-auto shadow-xl relative overflow-hidden">
+          <div className="space-y-10">
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                <Award size={14} />
+                <span>Modernisation Numérique de l'État</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
+                L'Impact de CIVICA à travers le Cameroun
+              </h2>
+              <p className="text-sm sm:text-base text-blue-200">
+                La transformation digitale au service de l'efficacité administrative et de la satisfaction citoyenne.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm space-y-2">
+                <p className="text-4xl sm:text-5xl font-black text-emerald-400 font-mono tracking-tight">48h</p>
+                <p className="text-sm font-bold text-white uppercase tracking-wider">Délai Cible CNI</p>
+                <p className="text-xs text-blue-200">Production accélérée en liaison avec la DGSN</p>
+              </div>
+
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm space-y-2">
+                <p className="text-4xl sm:text-5xl font-black text-amber-400 font-mono tracking-tight">360+</p>
+                <p className="text-sm font-bold text-white uppercase tracking-wider">Centres Raccordés</p>
+                <p className="text-xs text-blue-200">Bureaux d'état civil et communes du pays</p>
+              </div>
+
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm space-y-2">
+                <p className="text-4xl sm:text-5xl font-black text-blue-400 font-mono tracking-tight">10</p>
+                <p className="text-sm font-bold text-white uppercase tracking-wider">Régions Couvertes</p>
+                <p className="text-xs text-blue-200">Disponibilité sur l'ensemble du territoire national</p>
+              </div>
+
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm space-y-2">
+                <p className="text-4xl sm:text-5xl font-black text-rose-400 font-mono tracking-tight">0 F</p>
+                <p className="text-sm font-bold text-white uppercase tracking-wider">Frais Informels</p>
+                <p className="text-xs text-blue-200">Tarification légale et traçabilité absolue des timbres</p>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-around gap-4 text-xs text-blue-200">
+              <span className="flex items-center gap-1.5 font-medium">
+                <MapPin size={14} className="text-emerald-400" /> Centre, Littoral, Ouest, Nord, Adamaoua, Extrême-Nord, Est, Sud, Nord-Ouest, Sud-Ouest
+              </span>
+              <span className="flex items-center gap-1.5 font-medium">
+                <ShieldCheck size={14} className="text-blue-400" /> Données hébergées et sécurisées
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── SECTION 3 : FOIRE AUX QUESTIONS & ASSISTANCE CITOYENNE ─── */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-900 border border-blue-200 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+              <HelpCircle size={14} />
+              <span>Questions Fréquentes</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+              Tout ce que vous devez savoir
+            </h2>
+            <p className="text-base text-slate-600">
+              Des réponses claires à vos interrogations sur la dématérialisation de vos dossiers.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-2.5 shadow-sm">
+              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <span className="h-6 w-6 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center text-xs font-black shrink-0">?</span>
+                Combien coûte le dépôt d'un dossier en ligne ?
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed pl-8">
+                L'utilisation de la plateforme CIVICA est <strong>entièrement gratuite</strong>. Vous ne payez que les droits de timbres fiscaux légalement exigés par l'administration (ex : 1 000 FCFA pour le casier judiciaire, tarif officiel de la CNI). Aucun intermédiaire ne peut vous réclamer des frais supplémentaires.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-2.5 shadow-sm">
+              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <span className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-black shrink-0">?</span>
+                Comment savoir si mon document est disponible ?
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed pl-8">
+                Dès que votre document est signé et prêt pour le retrait, vous recevez automatiquement une alerte par email et SMS. Vous pouvez également consulter l'avancement à tout instant sur la page <strong>Suivi de dossier</strong> avec votre numéro unique.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-2.5 shadow-sm">
+              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <span className="h-6 w-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black shrink-0">?</span>
+                Je n'ai pas de scanner, puis-je utiliser mon smartphone ?
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed pl-8">
+                <strong>Absolument</strong>. Une simple photo nette prise avec l'appareil photo de votre smartphone (en bonne luminosité, sans reflet et avec tous les angles visibles) est acceptée pour vos actes de naissance, certificats ou photos d'identité.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-2.5 shadow-sm">
+              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <span className="h-6 w-6 rounded-full bg-rose-100 text-rose-800 flex items-center justify-center text-xs font-black shrink-0">?</span>
+                Mes informations personnelles sont-elles protégées ?
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed pl-8">
+                Oui. Vos documents et données d'état civil sont protégés par chiffrement cryptographique et ne sont consultables que par les officiers et greffiers assermentés chargés de votre dossier, conformément à la Loi sur la cybersécurité au Cameroun.
+              </p>
+            </div>
+          </div>
+
+          {/* Encadré d'assistance directe */}
+          <div className="bg-blue-50 border border-blue-200 rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+            <div className="space-y-2 text-center sm:text-left">
+              <h3 className="text-xl font-bold text-slate-900">Besoin d'un accompagnement personnalisé ?</h3>
+              <p className="text-sm text-slate-600">
+                Nos agents d'assistance citoyenne sont disponibles pour vous guider par WhatsApp ou par email.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="https://wa.me/237696731837"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-xl transition-colors shadow text-sm"
+              >
+                <MessageCircle size={16} />
+                <span>Assistance WhatsApp</span>
+              </a>
+              <Link
+                to="/support"
+                className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-blue-900 border border-slate-300 font-bold px-5 py-3 rounded-xl transition-colors text-sm shadow-sm"
+              >
+                <HelpCircle size={16} />
+                <span>Consulter le Support</span>
+              </Link>
             </div>
           </div>
         </section>

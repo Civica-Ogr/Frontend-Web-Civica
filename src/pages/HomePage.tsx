@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { demarchesApi } from '../api/demarches.api';
 import { Demarche } from '../types';
+import { Footer } from '../components/common/Footer';
 import {
   Search,
   FileText,
@@ -37,7 +38,8 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-16 pb-16">
+    <>
+      <div className="space-y-16 pb-16">
       {/* ─── HERO SECTION & SUIVI RAPIDE ─── */}
       <section className="bg-gradient-to-b from-blue-900 via-blue-950 to-slate-900 text-white py-16 px-4 sm:px-6 lg:px-8 shadow-xl">
         <div className="max-w-4xl mx-auto text-center space-y-6">
@@ -197,5 +199,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
     </div>
+      <Footer />
+    </>
   );
 };
+

@@ -32,10 +32,37 @@ export const Footer: React.FC = () => {
               Services Partenaires
             </h4>
             <ul className="text-xs text-slate-400 space-y-2 leading-relaxed">
-              <li>Délégation Générale à la Sûreté Nationale</li>
-              <li>Bureaux d'État Civil des Communes</li>
-              <li>Greffe des Tribunaux (Casier Judiciaire)</li>
-              <li>Ministère de l'Administration Territoriale</li>
+              <li>
+                <a
+                  href="https://www.dgsn.cm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors underline underline-offset-2 decoration-slate-600 hover:decoration-slate-300"
+                >
+                  Délégation Générale à la Sûreté Nationale
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://portail.etatcivil.cm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors underline underline-offset-2 decoration-slate-600 hover:decoration-slate-300"
+                >
+                  Bureaux d'État Civil des Communes (BUNEC)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.minjustice.cm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors underline underline-offset-2 decoration-slate-600 hover:decoration-slate-300"
+                >
+                  Greffe des Tribunaux (Casier Judiciaire)
+                </a>
+              </li>
+              <li className="text-slate-500">Ministère de l'Administration Territoriale</li>
             </ul>
           </div>
 

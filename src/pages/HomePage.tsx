@@ -22,6 +22,7 @@ import {
   FileCheck,
 } from 'lucide-react';
 import { CardSkeleton } from '../components/common/Skeleton';
+import { Cinematic3DBackground } from '../components/common/Cinematic3DBackground';
 
 export const HomePage: React.FC = () => {
   const [numeroRecherche, setNumeroRecherche] = useState('');
@@ -48,11 +49,11 @@ export const HomePage: React.FC = () => {
     <div className="flex flex-col min-h-screen justify-between">
       <div className="space-y-16 pb-16 flex-1">
         {/* ─── HERO SECTION & SUIVI RAPIDE ─── */}
-        <section className="bg-gradient-to-b from-blue-900 via-blue-950 to-slate-900 text-white py-12 lg:py-20 px-4 sm:px-6 lg:px-8 shadow-xl relative overflow-hidden">
-          {/* Halo décoratif subtil */}
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+        <section className="bg-slate-950 text-white py-12 lg:py-20 px-4 sm:px-6 lg:px-8 shadow-2xl relative overflow-hidden">
+          {/* Arrière-plan vidéo 3D cinématique avec overlay de contraste républicain */}
+          <Cinematic3DBackground />
 
-          <div className="max-w-7xl mx-auto lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
+          <div className="max-w-7xl mx-auto lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center relative z-10">
             {/* Colonne gauche : Contenu & Recherche rapide */}
             <div className="lg:col-span-7 space-y-6 text-left">
 

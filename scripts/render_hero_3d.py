@@ -71,7 +71,7 @@ def mat4_translate(tx, ty, tz):
     ], dtype=np.float32)
 
 # Modèle 3D d'un dossier administratif CIVICA
-def create_dossier_geometry(width=1.6, height=2.2, depth=0.15):
+def create_dossier_geometry(width=2.2, height=3.0, depth=0.25):
     """Crée les sommets et faces 3D d'un dossier avec couverture et feuillets."""
     hw, hh, hd = width / 2.0, height / 2.0, depth / 2.0
     vertices = np.array([
@@ -117,22 +117,22 @@ for _ in range(NUM_PARTICLES):
 
 # Nœuds du circuit administratif (6 grandes étapes républicaines)
 ETAPES_NODES = [
-    {"nom": "Dépôt Citoyen", "pos": np.array([-7.0, -1.5, 0.0]), "col": (37, 99, 235)},
-    {"nom": "Enregistrement", "pos": np.array([-4.0, 2.5, 3.0]), "col": (59, 130, 246)},
-    {"nom": "Transmission Sécurisée", "pos": np.array([0.0, 3.5, -2.0]), "col": (16, 185, 129)},
-    {"nom": "Instruction DGSN / Mairie", "pos": np.array([4.5, 1.5, 2.5]), "col": (245, 158, 11)},
-    {"nom": "Validation Juridique", "pos": np.array([6.5, -2.0, -1.0]), "col": (239, 68, 68)},
-    {"nom": "Délivrance Certifiée", "pos": np.array([0.0, -3.5, 1.0]), "col": (16, 185, 129)},
+    {"nom": "Dépôt Citoyen", "pos": np.array([-6.5, -1.2, 0.0]), "col": (59, 130, 246)},
+    {"nom": "Enregistrement", "pos": np.array([-3.5, 2.2, 2.8]), "col": (96, 165, 250)},
+    {"nom": "Transmission Sécurisée", "pos": np.array([0.0, 3.2, -1.8]), "col": (52, 211, 153)},
+    {"nom": "Instruction DGSN / Mairie", "pos": np.array([4.2, 1.2, 2.2]), "col": (251, 191, 36)},
+    {"nom": "Validation Juridique", "pos": np.array([6.0, -1.8, -0.8]), "col": (248, 113, 113)},
+    {"nom": "Délivrance Certifiée", "pos": np.array([0.0, -3.2, 0.8]), "col": (34, 197, 94)},
 ]
 
-# Dossiers circulant dans la scène
+# Dossiers circulant dans la scène - couleurs vibrantes et contrastées
 DOSSIERS_CONFIG = [
-    {"demarche": "CNI Biométrique", "orbit_radius": 5.8, "speed": 1.0, "phase": 0.0, "tint": (30, 64, 175), "seal": (16, 185, 129)},
-    {"demarche": "Acte de Naissance", "orbit_radius": 6.4, "speed": 1.0, "phase": math.pi / 3.0, "tint": (16, 185, 129), "seal": (245, 158, 11)},
-    {"demarche": "Casier Judiciaire", "orbit_radius": 5.2, "speed": 1.0, "phase": 2 * math.pi / 3.0, "tint": (15, 23, 42), "seal": (239, 68, 68)},
-    {"demarche": "Certificat Nationalité", "orbit_radius": 6.8, "speed": 1.0, "phase": math.pi, "tint": (30, 58, 138), "seal": (59, 130, 246)},
-    {"demarche": "Agrément Administratif", "orbit_radius": 5.5, "speed": 1.0, "phase": 4 * math.pi / 3.0, "tint": (4, 120, 87), "seal": (251, 191, 36)},
-    {"demarche": "Passeport Ordinaire", "orbit_radius": 6.0, "speed": 1.0, "phase": 5 * math.pi / 3.0, "tint": (24, 35, 70), "seal": (16, 185, 129)},
+    {"demarche": "CNI Biométrique", "orbit_radius": 5.4, "speed": 1.0, "phase": 0.0, "tint": (37, 99, 235), "border": (251, 191, 36), "seal": (52, 211, 153)},
+    {"demarche": "Acte de Naissance", "orbit_radius": 6.0, "speed": 1.0, "phase": math.pi / 3.0, "tint": (16, 185, 129), "border": (56, 189, 248), "seal": (245, 158, 11)},
+    {"demarche": "Casier Judiciaire", "orbit_radius": 4.8, "speed": 1.0, "phase": 2 * math.pi / 3.0, "tint": (30, 41, 59), "border": (248, 113, 113), "seal": (239, 68, 68)},
+    {"demarche": "Certificat Nationalité", "orbit_radius": 6.4, "speed": 1.0, "phase": math.pi, "tint": (79, 70, 229), "border": (129, 140, 248), "seal": (34, 197, 94)},
+    {"demarche": "Agrément Administratif", "orbit_radius": 5.2, "speed": 1.0, "phase": 4 * math.pi / 3.0, "tint": (217, 119, 6), "border": (253, 224, 71), "seal": (56, 189, 248)},
+    {"demarche": "Passeport Ordinaire", "orbit_radius": 5.8, "speed": 1.0, "phase": 5 * math.pi / 3.0, "tint": (159, 18, 57), "border": (251, 191, 36), "seal": (52, 211, 153)},
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -144,10 +144,10 @@ def render_frame(frame_idx):
     u = frame_idx / TOTAL_FRAMES
     theta = u * 2.0 * math.pi
 
-    # Caméra cinématique orbitale avec respiration douce
-    cam_r = 14.5 + 1.2 * math.sin(theta)
+    # Caméra cinématique rapprochée pour une présence 3D spectaculaire et bien visible
+    cam_r = 11.8 + 1.0 * math.sin(theta)
     cam_x = cam_r * math.sin(theta * 0.5)
-    cam_y = 2.5 + 1.8 * math.cos(theta)
+    cam_y = 2.2 + 1.5 * math.cos(theta)
     cam_z = cam_r * math.cos(theta * 0.5)
 
     cam_pos = np.array([cam_x, cam_y, cam_z], dtype=np.float32)
@@ -174,7 +174,6 @@ def render_frame(frame_idx):
     cx, cy = WIDTH / 2.0, HEIGHT / 2.0
 
     def project_point(p3):
-        # p3: (x, y, z)
         p_hom = np.array([p3[0], p3[1], p3[2], 1.0], dtype=np.float32)
         p_cam = V_matrix @ p_hom
         xc, yc, zc = p_cam[0], p_cam[1], -p_cam[2] # zc > 0 devant la caméra
@@ -184,29 +183,25 @@ def render_frame(frame_idx):
         sy = cy - (yc * f) / zc
         return (sx, sy), zc
 
-    # Création du fond spatial dégradé profond aux couleurs CIVICA
-    # Dégradé vertical bleu nuit profond #030712 -> #0b1736 -> #050b1a
-    img = Image.new("RGB", (WIDTH, HEIGHT), (4, 9, 22))
+    # Création du fond spatial aux couleurs de CIVICA avec dégradé subtil
+    img = Image.new("RGB", (WIDTH, HEIGHT), (6, 12, 28))
     draw = ImageDraw.Draw(img)
 
-    # Lueur centrale volumétrique (halo bleu & émeraude subtil)
-    center_glow_sx = int(cx + 80 * math.sin(theta))
-    center_glow_sy = int(cy + 40 * math.cos(theta))
-    # Grille cybernétique en perspective au bas
-    grid_y = -4.5
+    # Grille cybernétique en perspective au sol
+    grid_y = -4.2
     for gx in np.linspace(-15, 15, 16):
         p1, z1 = project_point((gx, grid_y, -15))
         p2, z2 = project_point((gx, grid_y, 15))
         if p1 and p2:
             alpha = max(0, min(1, 1.0 - (z1 + z2) / 45.0))
-            col = (int(15 * alpha + 10), int(35 * alpha + 20), int(80 * alpha + 40))
+            col = (int(25 * alpha + 20), int(60 * alpha + 40), int(140 * alpha + 60))
             draw.line([p1, p2], fill=col, width=1)
     for gz in np.linspace(-15, 15, 16):
         p1, z1 = project_point((-15, grid_y, gz))
         p2, z2 = project_point((15, grid_y, gz))
         if p1 and p2:
             alpha = max(0, min(1, 1.0 - (z1 + z2) / 45.0))
-            col = (int(15 * alpha + 10), int(35 * alpha + 20), int(80 * alpha + 40))
+            col = (int(25 * alpha + 20), int(60 * alpha + 40), int(140 * alpha + 60))
             draw.line([p1, p2], fill=col, width=1)
 
     # 1. Dessiner les particules 3D d'arrière-plan
@@ -253,7 +248,9 @@ def render_frame(frame_idx):
 
         if len(curve_pts) > 1:
             for k in range(len(curve_pts) - 1):
-                draw.line([curve_pts[k], curve_pts[k + 1]], fill=(30, 80, 180), width=2)
+                # Double passe pour effet faisceau laser néon
+                draw.line([curve_pts[k], curve_pts[k + 1]], fill=(30, 90, 220), width=5)
+                draw.line([curve_pts[k], curve_pts[k + 1]], fill=(125, 211, 252), width=2)
 
         # Paquets de données / photons lumineux circulant sur la courbe
         packet_s = (u * 3.0 + i / num_nodes) % 1.0
@@ -261,23 +258,29 @@ def render_frame(frame_idx):
         pkt_pos[1] += 1.2 * math.sin(packet_s * math.pi)
         pkt_proj, pkt_z = project_point(pkt_pos)
         if pkt_proj:
-            # Lueur pulsante émeraude / or
-            glow_size = max(3, int(120 / pkt_z))
+            # Lueur pulsante émeraude / or agrandie et éclatante
+            glow_size = max(5, int(180 / pkt_z))
             draw.ellipse([pkt_proj[0] - glow_size, pkt_proj[1] - glow_size,
                           pkt_proj[0] + glow_size, pkt_proj[1] + glow_size],
                          fill=(34, 197, 94))
-            draw.ellipse([pkt_proj[0] - glow_size//2, pkt_proj[1] - glow_size//2,
-                          pkt_proj[0] + glow_size//2, pkt_proj[1] + glow_size//2],
+            draw.ellipse([pkt_proj[0] - glow_size*0.6, pkt_proj[1] - glow_size*0.6,
+                          pkt_proj[0] + glow_size*0.6, pkt_proj[1] + glow_size*0.6],
+                         fill=(251, 191, 36))
+            draw.ellipse([pkt_proj[0] - glow_size*0.3, pkt_proj[1] - glow_size*0.3,
+                          pkt_proj[0] + glow_size*0.3, pkt_proj[1] + glow_size*0.3],
                          fill=(255, 255, 255))
 
-    # 3. Nœuds de traitement avec anneaux de validation
+    # 3. Nœuds de traitement avec anneaux de validation néon
     for proj, z_depth, col, nom in nodes_projected:
         if proj and z_depth > 0:
-            rad = max(4, int(150 / z_depth))
-            # Halo externe
-            draw.ellipse([proj[0] - rad*1.8, proj[1] - rad*1.8, proj[0] + rad*1.8, proj[1] + rad*1.8],
-                         outline=(col[0]//2, col[1]//2, col[2]//2), width=1)
-            # Cœur lumineux
+            rad = max(6, int(180 / z_depth))
+            # Halo néon externe
+            draw.ellipse([proj[0] - rad*2.0, proj[1] - rad*2.0, proj[0] + rad*2.0, proj[1] + rad*2.0],
+                         outline=(col[0], col[1], col[2]), width=2)
+            # Anneau intermédiaire
+            draw.ellipse([proj[0] - rad*1.4, proj[1] - rad*1.4, proj[0] + rad*1.4, proj[1] + rad*1.4],
+                         outline=(255, 255, 255), width=1)
+            # Cœur lumineux éclatant
             draw.ellipse([proj[0] - rad, proj[1] - rad, proj[0] + rad, proj[1] + rad],
                          fill=col)
             draw.ellipse([proj[0] - rad*0.4, proj[1] - rad*0.4, proj[0] + rad*0.4, proj[1] + rad*0.4],
@@ -296,9 +299,9 @@ def render_frame(frame_idx):
         dy = 1.6 * math.sin(angle * 2.0 + cfg["phase"]) + 0.5 * math.sin(theta)
 
         # Rotations propres du dossier
-        rot_x = 0.3 * math.sin(angle)
+        rot_x = 0.35 * math.sin(angle)
         rot_y = -angle + math.pi / 2.0
-        rot_z = 0.15 * math.cos(angle * 1.5)
+        rot_z = 0.18 * math.cos(angle * 1.5)
 
         M_model = mat4_translate(dx, dy, dz) @ mat4_rotation_y(rot_y) @ mat4_rotation_x(rot_x) @ mat4_rotation_z(rot_z)
         M_mv = V_matrix @ M_model
@@ -332,7 +335,7 @@ def render_frame(frame_idx):
         if any(pt is None for pt in screen_pts):
             continue
 
-        # Rendu des 6 faces du dossier avec ombrage de Lambert
+        # Rendu des 6 faces du dossier avec ombrage de Lambert contrasté
         for face_idx, (v0, v1, v2, v3) in enumerate(DOSSIER_FACES):
             p0, p1, p2, p3 = screen_pts[v0], screen_pts[v1], screen_pts[v2], screen_pts[v3]
 
@@ -341,50 +344,70 @@ def render_frame(frame_idx):
             if cross <= 0:
                 continue # Back-face culling
 
-            # Shading en fonction de l'orientation
+            # Shading en fonction de l'orientation et des couleurs vives
             base_col = cfg["tint"]
+            border_col = cfg.get("border", (245, 158, 11))
+            border_w = 3
+
             if face_idx == 0:
-                # Face avant : chemise principale avec sceau officiel
-                fill_color = base_col
-                border_color = (245, 158, 11) # Liseré or républicain
+                # Face avant : chemise principale avec sceau officiel et haute luminance
+                fill_color = (
+                    min(255, int(base_col[0] * 1.35)),
+                    min(255, int(base_col[1] * 1.35)),
+                    min(255, int(base_col[2] * 1.35))
+                )
+                border_color = border_col
+                border_w = 3
             elif face_idx == 1:
                 # Face arrière
-                fill_color = (int(base_col[0] * 0.7), int(base_col[1] * 0.7), int(base_col[2] * 0.7))
-                border_color = (30, 80, 180)
+                fill_color = (int(base_col[0] * 0.75), int(base_col[1] * 0.75), int(base_col[2] * 0.75))
+                border_color = (50, 100, 220)
+                border_w = 2
             elif face_idx == 2:
                 # Reliure gauche (tranche)
-                fill_color = (int(base_col[0] * 1.2), int(base_col[1] * 1.2), int(base_col[2] * 1.2))
+                fill_color = (min(255, int(base_col[0] * 1.5)), min(255, int(base_col[1] * 1.5)), min(255, int(base_col[2] * 1.5)))
                 border_color = (255, 255, 255)
+                border_w = 2
             else:
-                # Autres tranches
-                fill_color = (int(base_col[0] * 0.8), int(base_col[1] * 0.8), int(base_col[2] * 0.8))
-                border_color = (50, 100, 200)
+                # Autres tranches (feuillets blancs / papier visibles)
+                fill_color = (235, 240, 255)
+                border_color = (180, 200, 240)
+                border_w = 2
 
             # Dessiner le polygone de la face
             draw.polygon([p0, p1, p2, p3], fill=fill_color, outline=border_color)
 
-            # Si c'est la face avant, dessiner le sceau holographique rond et les lignes de texte du dossier
+            # Liseré renforcé si face avant
             if face_idx == 0:
+                draw.line([p0, p1], fill=border_color, width=border_w)
+                draw.line([p1, p2], fill=border_color, width=border_w)
+                draw.line([p2, p3], fill=border_color, width=border_w)
+                draw.line([p3, p0], fill=border_color, width=border_w)
+
                 # Centre du dossier
                 face_center_x = (p0[0] + p1[0] + p2[0] + p3[0]) / 4.0
                 face_center_y = (p0[1] + p1[1] + p2[1] + p3[1]) / 4.0
-                seal_rad = max(4, int(45.0 / zc_center))
+                seal_rad = max(6, int(55.0 / zc_center))
 
-                # Anneau du sceau officiel
+                # Sceau officiel républicain holographique
                 seal_col = cfg["seal"]
+                draw.ellipse([face_center_x - seal_rad*1.3, face_center_y - seal_rad*1.3,
+                              face_center_x + seal_rad*1.3, face_center_y + seal_rad*1.3],
+                             outline=(255, 255, 255), width=2)
                 draw.ellipse([face_center_x - seal_rad, face_center_y - seal_rad,
                               face_center_x + seal_rad, face_center_y + seal_rad],
-                             outline=(255, 255, 255), width=1)
-                draw.ellipse([face_center_x - seal_rad*0.7, face_center_y - seal_rad*0.7,
-                              face_center_x + seal_rad*0.7, face_center_y + seal_rad*0.7],
-                             fill=seal_col)
+                             fill=seal_col, outline=border_col, width=1)
+                # Étoile dorée / point central blanc
+                draw.ellipse([face_center_x - seal_rad*0.35, face_center_y - seal_rad*0.35,
+                              face_center_x + seal_rad*0.35, face_center_y + seal_rad*0.35],
+                             fill=(255, 255, 255))
 
-                # Lignes de texte stylisées sur le dossier
-                line_len = max(6, int(60.0 / zc_center))
-                for l_offset in [-seal_rad*1.5, seal_rad*1.5]:
+                # Lignes de texte officielles gravées sur le dossier
+                line_len = max(8, int(75.0 / zc_center))
+                for l_offset in [-seal_rad*1.6, -seal_rad*1.2, seal_rad*1.3, seal_rad*1.7]:
                     ly = face_center_y + l_offset
                     draw.line([(face_center_x - line_len, ly), (face_center_x + line_len, ly)],
-                              fill=(200, 220, 255), width=1)
+                              fill=(230, 240, 255), width=2)
 
     return img
 
@@ -446,3 +469,4 @@ def generate_cinematic_video():
 
 if __name__ == "__main__":
     generate_cinematic_video()
+

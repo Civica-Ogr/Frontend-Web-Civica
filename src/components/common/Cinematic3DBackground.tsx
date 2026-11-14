@@ -7,7 +7,7 @@ interface Cinematic3DBackgroundProps {
 
 export const Cinematic3DBackground: React.FC<Cinematic3DBackgroundProps> = ({
   className = '',
-  overlayOpacity = 'bg-gradient-to-b from-blue-950/85 via-slate-950/90 to-slate-900/95',
+  overlayOpacity = 'bg-gradient-to-r from-slate-950/80 via-slate-950/35 to-slate-950/10',
 }) => {
   const [videoError, setVideoError] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
@@ -52,8 +52,8 @@ export const Cinematic3DBackground: React.FC<Cinematic3DBackgroundProps> = ({
           poster="/videos/hero-civica-poster.jpg"
           onLoadedData={() => setVideoLoaded(true)}
           onError={() => setVideoError(true)}
-          className={`w-full h-full object-cover object-center transition-opacity duration-1000 ${
-            videoLoaded ? 'opacity-70' : 'opacity-0'
+          className={`w-full h-full object-cover object-center transition-opacity duration-1000 contrast-105 brightness-105 ${
+            videoLoaded ? 'opacity-100' : 'opacity-0'
           }`}
         >
           <source src="/videos/hero-civica-3d.webm" type="video/webm" />
@@ -64,17 +64,18 @@ export const Cinematic3DBackground: React.FC<Cinematic3DBackgroundProps> = ({
       {/* 2. Poster de secours haute définition (pendant le chargement ou si motion réduit / erreur) */}
       {(!videoLoaded || videoError || reducedMotion) && (
         <div
-          className="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-700 opacity-60"
+          className="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-700 opacity-100 contrast-105 brightness-105"
           style={{ backgroundImage: `url('/videos/hero-civica-poster.jpg')` }}
         />
       )}
 
-      {/* 3. Voile dégradé protecteur (Overlay) garantissant le contraste et la lisibilité institutionnelle */}
-      <div className={`absolute inset-0 w-full h-full ${overlayOpacity} backdrop-blur-[2px]`} />
+      {/* 3. Voile dégradé protecteur (Overlay) assurant la lisibilité du texte à gauche tout en laissant l'animation 3D nette et lumineuse */}
+      <div className={`absolute inset-0 w-full h-full ${overlayOpacity}`} />
 
       {/* 4. Effets de lumière volumétrique d'ambiance */}
-      <div className="absolute -top-32 -right-32 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-32 -right-32 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
     </div>
   );
 };
+

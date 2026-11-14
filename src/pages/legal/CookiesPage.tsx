@@ -182,39 +182,6 @@ export const CookiesPage: React.FC = () => {
         ))}
       </div>
 
-      {/* Tableau récapitulatif */}
-      <div className="space-y-3">
-        <h2 className="text-lg font-black text-slate-900">Tableau des cookies utilisés</h2>
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
-          <table className="w-full text-xs">
-            <thead className="bg-slate-100 text-slate-700">
-              <tr>
-                <th className="text-left px-4 py-2.5 font-semibold">Nom</th>
-                <th className="text-left px-4 py-2.5 font-semibold">Type</th>
-                <th className="text-left px-4 py-2.5 font-semibold">Durée</th>
-                <th className="text-left px-4 py-2.5 font-semibold">Finalité</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 bg-white">
-              {[
-                ['civica_jwt', 'localStorage', '24 heures', "Token d'authentification JWT"],
-                ['civica_lang', 'localStorage', 'Session', 'Préférence de langue'],
-                ['civica_form_draft', 'sessionStorage', 'Session', 'Brouillon de formulaire'],
-                ['civica_last_demarche', 'localStorage', '7 jours', 'Dernière démarche consultée'],
-                ['civica_analytics', 'localStorage', '90 jours', "Statistiques d'usage anonymes"],
-              ].map(([nom, type, durée, finalité]) => (
-                <tr key={nom}>
-                  <td className="px-4 py-2.5 font-mono text-slate-700">{nom}</td>
-                  <td className="px-4 py-2.5 text-slate-500">{type}</td>
-                  <td className="px-4 py-2.5 text-slate-500">{durée}</td>
-                  <td className="px-4 py-2.5 text-slate-600">{finalité}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
       {/* Comment refuser */}
       <div className="space-y-3">
         <h2 className="text-lg font-black text-slate-900">Refuser ou supprimer les cookies</h2>
@@ -245,3 +212,4 @@ export const CookiesPage: React.FC = () => {
     </div>
   );
 };
+

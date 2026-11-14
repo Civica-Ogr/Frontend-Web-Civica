@@ -64,3 +64,4 @@ L'application est disponible sur : **[http://localhost:5173](http://localhost:51
 npm run build
 ```
 Les fichiers compilés et optimisés sont générés dans le dossier `dist/`.
+

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { authApi } from '../api/auth.api';
 import { useAuth } from '../context/AuthContext';
@@ -17,6 +17,15 @@ export const VerifyEmailPage: React.FC = () => {
   const [resending, setResending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resendMessage, setResendMessage] = useState<string | null>(null);
+  const [countdown, setCountdown] = useState<number>(0);
+
+  useEffect(() => {
+    if (countdown <= 0) return;
+    const timer = setInterval(() => {
+      setCountdown((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [countdown]);
 
   const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,6 +57,7 @@ export const VerifyEmailPage: React.FC = () => {
       setError('Veuillez renseigner votre adresse email.');
       return;
     }
+    if (countdown > 0) return;
 
     setResending(true);
     setError(null);
@@ -56,6 +66,7 @@ export const VerifyEmailPage: React.FC = () => {
     try {
       const res = await authApi.resendCode({ email: email.trim() });
       setResendMessage(res.message || 'Un nouveau code vous a été envoyé.');
+      setCountdown(60); // Compte à rebours de 1 minute
     } catch (err: any) {
       setError(
         err.response?.data?.message || "Impossible de renvoyer le code pour le moment."
@@ -152,11 +163,15 @@ export const VerifyEmailPage: React.FC = () => {
           <button
             type="button"
             onClick={handleResend}
-            disabled={resending}
-            className="text-xs font-bold text-blue-900 hover:underline flex items-center gap-1.5"
+            disabled={resending || countdown > 0}
+            className="text-xs font-bold text-blue-900 hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed flex items-center gap-1.5"
           >
             <RefreshCw size={13} className={resending ? 'animate-spin' : ''} />
-            <span>Renvoyer un nouveau code par email</span>
+            <span>
+              {countdown > 0
+                ? `Renvoyer un nouveau code (${countdown}s)`
+                : 'Renvoyer un nouveau code par email'}
+            </span>
           </button>
 
           <Link to="/login" className="text-xs text-slate-500 hover:text-slate-800">
@@ -167,3 +182,4 @@ export const VerifyEmailPage: React.FC = () => {
     </div>
   );
 };
+

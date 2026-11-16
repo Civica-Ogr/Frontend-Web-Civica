@@ -10,10 +10,10 @@ export const apiClient = axios.create({
   },
 });
 
-// Intercepteur pour injecter automatiquement le jeton JWT si présent
+// Intercepteur pour injecter automatiquement le jeton JWT si présent (isolé à l'onglet via sessionStorage)
 apiClient.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('civica_token');
+    const token = sessionStorage.getItem('civica_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -22,16 +22,26 @@ apiClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Intercepteur pour intercepter les erreurs 401 et déconnecter si nécessaire
+const PUBLIC_AUTH_PATHS = [
+  '/api/auth/signin',
+  '/api/auth/signup',
+  '/api/auth/verify-email',
+  '/api/auth/resend-code',
+];
+
+// Intercepteur pour intercepter les erreurs 401 et invalider immédiatement la session
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // Si la requête échoue pour token expiré sur une route protégée
-      const isAuthRoute = error.config?.url?.includes('/api/auth/');
-      if (!isAuthRoute) {
+      const requestUrl = error.config?.url || '';
+      const isPublicAuth = PUBLIC_AUTH_PATHS.some((path) => requestUrl.includes(path));
+      if (!isPublicAuth) {
+        sessionStorage.removeItem('civica_token');
+        sessionStorage.removeItem('civica_user');
         localStorage.removeItem('civica_token');
         localStorage.removeItem('civica_user');
+        window.dispatchEvent(new Event('civica:unauthorized'));
       }
     }
     return Promise.reject(error);

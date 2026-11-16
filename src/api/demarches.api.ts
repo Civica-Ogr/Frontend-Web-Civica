@@ -13,23 +13,9 @@ export const demarchesApi = {
   },
 
   getServices: async (): Promise<ServiceAdministratif[]> => {
-    // Les services sont exposés via les organisations ou démarches
     try {
-      const res = await apiClient.get<any[]>('/api/organisations');
-      const services: ServiceAdministratif[] = [];
-      res.data.forEach((org) => {
-        if (org.services && Array.isArray(org.services)) {
-          org.services.forEach((s: any) => {
-            services.push({
-              id: s.id,
-              code: s.code,
-              nom: s.nom,
-              organisationNom: org.nom,
-            });
-          });
-        }
-      });
-      return services;
+      const res = await apiClient.get<ServiceAdministratif[]>('/api/organisations/services');
+      return res.data;
     } catch {
       return [];
     }

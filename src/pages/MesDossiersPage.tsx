@@ -5,6 +5,11 @@ import { Dossier } from '../types';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { CardSkeleton } from '../components/common/Skeleton';
 import {
+  formatModeDisplay,
+  formatXaf,
+} from '../components/finance/DossierPaymentCard';
+import { PaymentMethodIcon } from '../components/finance/PaymentMethodIcon';
+import {
   FolderOpen,
   PlusCircle,
   Search,
@@ -12,6 +17,8 @@ import {
   ArrowRight,
   FileText,
   AlertCircle,
+  CreditCard,
+  CheckCircle2,
 } from 'lucide-react';
 
 export const MesDossiersPage: React.FC = () => {
@@ -170,19 +177,53 @@ export const MesDossiersPage: React.FC = () => {
                         <span>Déposé le : {formatDate(d.createdAt)}</span>
                       </div>
                     </div>
+
+                    {d.paye && d.paiementConfirme && (
+                      <div className="mt-3 p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <PaymentMethodIcon
+                            mode={d.paiementConfirme.modePaiement}
+                            size={20}
+                            className="shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <div className="text-[11px] font-bold text-emerald-900 flex items-center gap-1 truncate">
+                              <CheckCircle2 size={12} className="text-emerald-600 shrink-0" />
+                              <span>Payé · {formatXaf(d.paiementConfirme.montantTotal)}</span>
+                            </div>
+                            <div className="text-[10px] text-emerald-700 font-mono truncate">
+                              {d.paiementConfirme.quittanceNumero || d.paiementConfirme.referenceTransaction}
+                            </div>
+                          </div>
+                        </div>
+                        <span className="text-[10px] font-semibold text-emerald-800 shrink-0 truncate max-w-[110px]">
+                          {d.paiementConfirme.instrumentMasque ||
+                            formatModeDisplay(d.paiementConfirme.modePaiement)}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
                     <span className="text-[11px] text-slate-400">
                       {d.pieces?.length || 0} pièce(s) jointe(s)
                     </span>
-                    <Link
-                      to={`/suivi?numero=${d.numeroSuivi}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-900 hover:text-blue-700"
-                    >
-                      <span>Détails & Suivi</span>
-                      <ArrowRight size={13} />
-                    </Link>
+                    <div className="flex items-center gap-3">
+                      <Link
+                        to={`/suivi?numero=${d.numeroSuivi}#paiement`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-900"
+                      >
+                        <CreditCard size={13} />
+                        <span>{d.paye ? 'Voir quittance' : 'Quittance / Frais'}</span>
+                      </Link>
+                      <Link
+                        to={`/suivi?numero=${d.numeroSuivi}`}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-blue-900 hover:text-blue-700"
+                      >
+                        <span>Détails & Suivi</span>
+                        <ArrowRight size={13} />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               ))}

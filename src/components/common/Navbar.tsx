@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { getDefaultDashboardRoute, getRoleBadgeLabel, isStaffRole } from '../../utils/roles';
 import {
   FileText,
   Search,
@@ -10,6 +11,8 @@ import {
   LogOut,
   Menu,
   X,
+  LayoutDashboard,
+  Settings,
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -24,7 +27,29 @@ export const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
   };
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) =>
+    location.pathname === path || location.pathname.startsWith(path + '/');
+
+  const isAgent = user?.role === 'ROLE_AGENT';
+  const isSousResponsable = user?.role === 'ROLE_SOUS_RESPONSABLE';
+  const isResponsable = user?.role === 'ROLE_RESPONSABLE';
+  const isSuperAdmin = user?.role === 'ROLE_SUPER_ADMIN';
+  const isStaff = isStaffRole(user?.role);
+
+  const dashboardRoute = getDefaultDashboardRoute(user?.role);
+
+  const isOnDashboard =
+    isActive('/admin') || isActive('/responsable') || isActive('/agent');
+
+  const portalLabel = isSuperAdmin
+    ? 'Administration'
+    : isResponsable
+    ? 'Espace Responsable'
+    : isSousResponsable
+    ? 'Espace Sous-Responsable'
+    : isAgent
+    ? 'Espace Agent'
+    : 'Portail Public';
 
   return (
     <header className="sticky top-0 z-50 bg-blue-900 text-white shadow-md border-b border-blue-800">
@@ -50,7 +75,7 @@ export const Navbar: React.FC = () => {
                   CIVICA
                 </span>
                 <span className="text-[10px] bg-blue-800 border border-blue-700 uppercase px-1.5 py-0.5 rounded text-blue-200 font-semibold tracking-wider">
-                  Portail Public
+                  {portalLabel}
                 </span>
               </div>
               <span className="text-[10px] text-blue-200 tracking-wider uppercase font-medium">
@@ -64,7 +89,9 @@ export const Navbar: React.FC = () => {
             <Link
               to="/"
               className={`px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 ${
-                isActive('/') ? 'bg-blue-800 text-white shadow-inner' : 'text-blue-100 hover:bg-blue-800/60'
+                location.pathname === '/'
+                  ? 'bg-blue-800 text-white shadow-inner'
+                  : 'text-blue-100 hover:bg-blue-800/60'
               }`}
             >
               <FileText size={16} strokeWidth={1.8} />
@@ -74,7 +101,9 @@ export const Navbar: React.FC = () => {
             <Link
               to="/suivi"
               className={`px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 ${
-                isActive('/suivi') ? 'bg-blue-800 text-white shadow-inner' : 'text-blue-100 hover:bg-blue-800/60'
+                isActive('/suivi')
+                  ? 'bg-blue-800 text-white shadow-inner'
+                  : 'text-blue-100 hover:bg-blue-800/60'
               }`}
             >
               <Search size={16} strokeWidth={1.8} />
@@ -84,14 +113,16 @@ export const Navbar: React.FC = () => {
             <Link
               to="/deposer"
               className={`px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 ${
-                isActive('/deposer') ? 'bg-blue-800 text-white shadow-inner' : 'text-blue-100 hover:bg-blue-800/60'
+                isActive('/deposer')
+                  ? 'bg-blue-800 text-white shadow-inner'
+                  : 'text-blue-100 hover:bg-blue-800/60'
               }`}
             >
               <PlusCircle size={16} strokeWidth={1.8} />
               <span>Nouvelle démarche</span>
             </Link>
 
-            {isAuthenticated && (
+            {isAuthenticated && !isStaff && (
               <Link
                 to="/mes-dossiers"
                 className={`px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 ${
@@ -104,20 +135,46 @@ export const Navbar: React.FC = () => {
                 <span>Mes dossiers</span>
               </Link>
             )}
+
+            {/* Raccourci unique Tableau de Bord pour le personnel administratif */}
+            {isAuthenticated && isStaff && (
+              <Link
+                to={dashboardRoute}
+                className={`px-3.5 py-2 rounded-lg transition-all flex items-center gap-1.5 font-semibold ${
+                  isOnDashboard
+                    ? 'bg-amber-400 text-slate-950 shadow'
+                    : 'bg-blue-800/90 text-amber-200 hover:bg-amber-400 hover:text-slate-950 border border-blue-700'
+                }`}
+              >
+                <LayoutDashboard size={16} strokeWidth={2} />
+                <span>Tableau de bord</span>
+              </Link>
+            )}
           </nav>
 
           {/* Zone Compte / Auth Desktop */}
           <div className="hidden md:flex items-center space-x-3">
             {isAuthenticated && user ? (
-              <div className="flex items-center space-x-3">
-                <div className="text-right">
-                  <div className="text-xs font-semibold text-white leading-tight">
-                    {user.prenom} {user.nom}
+              <div className="flex items-center space-x-2">
+                <Link
+                  to="/parametres"
+                  title="Paramètres du profil"
+                  className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg transition-colors ${
+                    isActive('/parametres')
+                      ? 'bg-blue-800 text-white'
+                      : 'hover:bg-blue-800/70'
+                  }`}
+                >
+                  <div className="text-right">
+                    <div className="text-xs font-semibold text-white leading-tight">
+                      {user.prenom} {user.nom}
+                    </div>
+                    <div className="text-[10px] text-blue-200 uppercase font-medium">
+                      {getRoleBadgeLabel(user.role)}
+                    </div>
                   </div>
-                  <div className="text-[10px] text-blue-200 uppercase font-medium">
-                    {user.role.replace('ROLE_', '')}
-                  </div>
-                </div>
+                  <Settings size={17} strokeWidth={1.8} className="text-blue-200" />
+                </Link>
                 <button
                   onClick={handleLogout}
                   title="Déconnexion"
@@ -190,17 +247,44 @@ export const Navbar: React.FC = () => {
 
           {isAuthenticated ? (
             <>
+              {!isStaff && (
+                <Link
+                  to="/mes-dossiers"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm text-blue-100 hover:bg-blue-900"
+                >
+                  <FolderOpen size={18} />
+                  <span>Mes dossiers</span>
+                </Link>
+              )}
+
+              {isStaff && (
+                <Link
+                  to={dashboardRoute}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-bold bg-amber-400 text-slate-950"
+                >
+                  <LayoutDashboard size={18} />
+                  <span>Tableau de bord</span>
+                </Link>
+              )}
+
               <Link
-                to="/mes-dossiers"
+                to="/parametres"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm text-blue-100 hover:bg-blue-900"
+                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                  isActive('/parametres')
+                    ? 'bg-blue-800 text-white font-semibold'
+                    : 'text-blue-100 hover:bg-blue-900'
+                }`}
               >
-                <FolderOpen size={18} />
-                <span>Mes dossiers</span>
+                <Settings size={18} />
+                <span>Paramètres du profil</span>
               </Link>
+
               <div className="pt-3 border-t border-blue-900 flex justify-between items-center px-3">
                 <span className="text-xs text-blue-300">
-                  {user?.prenom} {user?.nom}
+                  {user?.prenom} {user?.nom} ({getRoleBadgeLabel(user?.role)})
                 </span>
                 <button
                   onClick={handleLogout}

@@ -14,26 +14,88 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const TOKEN_KEY = 'civica_token';
+const USER_KEY = 'civica_user';
+
+function clearStoredSession(): void {
+  sessionStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem(USER_KEY);
+  // Nettoie aussi d'éventuelles anciennes sessions persistées en localStorage
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+}
+
+function isTokenExpired(jwt: string): boolean {
+  try {
+    const parts = jwt.split('.');
+    if (parts.length !== 3) return true;
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+    const payload = JSON.parse(atob(padded)) as { exp?: number };
+    return typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now();
+  } catch {
+    return true;
+  }
+}
+
+function readInitialToken(): string | null {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+  const saved = sessionStorage.getItem(TOKEN_KEY);
+  if (!saved || isTokenExpired(saved)) {
+    clearStoredSession();
+    return null;
+  }
+  return saved;
+}
+
+function readInitialUser(): Utilisateur | null {
+  const tok = sessionStorage.getItem(TOKEN_KEY);
+  if (!tok || isTokenExpired(tok)) {
+    return null;
+  }
+  const saved = sessionStorage.getItem(USER_KEY);
+  if (!saved) return null;
+  try {
+    return JSON.parse(saved) as Utilisateur;
+  } catch {
+    clearStoredSession();
+    return null;
+  }
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<Utilisateur | null>(() => {
-    const saved = localStorage.getItem('civica_user');
-    return saved ? JSON.parse(saved) : null;
-  });
-  const [token, setToken] = useState<string | null>(() => {
-    return localStorage.getItem('civica_token');
-  });
+  const [token, setToken] = useState<string | null>(readInitialToken);
+  const [user, setUser] = useState<Utilisateur | null>(readInitialUser);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  const logout = () => {
+    setToken(null);
+    setUser(null);
+    clearStoredSession();
+  };
+
+  useEffect(() => {
+    const handleUnauthorized = () => logout();
+    window.addEventListener('civica:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('civica:unauthorized', handleUnauthorized);
+  }, []);
 
   useEffect(() => {
     if (token) {
+      if (isTokenExpired(token)) {
+        logout();
+        setIsLoading(false);
+        return;
+      }
       authApi
         .getCurrentUser()
         .then((fetchedUser) => {
           setUser(fetchedUser);
-          localStorage.setItem('civica_user', JSON.stringify(fetchedUser));
+          sessionStorage.setItem(USER_KEY, JSON.stringify(fetchedUser));
         })
         .catch(() => {
-          // Token expiré ou invalide
+          // Token expiré, révoqué ou invalide
           logout();
         })
         .finally(() => {
@@ -55,17 +117,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       role: jwtData.role,
       serviceId: jwtData.serviceId,
       serviceNom: jwtData.serviceNom,
+      organisationId: jwtData.organisationId,
+      organisationNom: jwtData.organisationNom,
     };
     setUser(u);
-    localStorage.setItem('civica_token', jwtData.token);
-    localStorage.setItem('civica_user', JSON.stringify(u));
-  };
-
-  const logout = () => {
-    setToken(null);
-    setUser(null);
-    localStorage.removeItem('civica_token');
-    localStorage.removeItem('civica_user');
+    sessionStorage.setItem(TOKEN_KEY, jwtData.token);
+    sessionStorage.setItem(USER_KEY, JSON.stringify(u));
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
   };
 
   const refreshUser = async () => {
@@ -73,7 +132,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       try {
         const u = await authApi.getCurrentUser();
         setUser(u);
-        localStorage.setItem('civica_user', JSON.stringify(u));
+        sessionStorage.setItem(USER_KEY, JSON.stringify(u));
       } catch (err) {
         console.error('Erreur de rafraîchissement utilisateur', err);
       }

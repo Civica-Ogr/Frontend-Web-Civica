@@ -6,6 +6,12 @@ import { StatusBadge } from '../components/common/StatusBadge';
 import { TimelineSuivi } from '../components/citoyen/TimelineSuivi';
 import { PieceUpload } from '../components/citoyen/PieceUpload';
 import { TimelineSkeleton } from '../components/common/Skeleton';
+import { PaymentCheckoutPanel } from '../components/finance/PaymentCheckoutPanel';
+import {
+  formatModeDisplay,
+  formatXaf,
+} from '../components/finance/DossierPaymentCard';
+import { PaymentMethodIcon } from '../components/finance/PaymentMethodIcon';
 import {
   Search,
   FileText,
@@ -14,6 +20,7 @@ import {
   Download,
   PlusCircle,
   CheckCircle2,
+  Receipt,
 } from 'lucide-react';
 
 export const SuiviDossierPage: React.FC = () => {
@@ -167,8 +174,88 @@ export const SuiviDossierPage: React.FC = () => {
                   {dossier.numeroSuivi}
                 </h2>
               </div>
-              <StatusBadge statut={dossier.statut} size="lg" />
+              <div className="flex items-center gap-2 flex-wrap">
+                <StatusBadge statut={dossier.statut} size="lg" />
+                {dossier.paye && dossier.paiementConfirme && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                    <CheckCircle2 size={14} className="text-emerald-600" />
+                    Payé · {formatXaf(dossier.paiementConfirme.montantTotal)}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent('civica-ia:ask', {
+                        detail: {
+                          question: `Expliquez clairement le statut actuel (${dossier.statut}) de mon dossier ${dossier.numeroSuivi} et les prochaines étapes.`,
+                          numeroSuivi: dossier.numeroSuivi,
+                          demarcheCode: dossier.demarcheCode,
+                        },
+                      })
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition-colors"
+                >
+                  <img
+                    src="/civica-logo-mark.svg"
+                    alt=""
+                    className="w-4 h-4 rounded-full bg-white p-[1px] object-contain"
+                  />
+                  Expliquer avec Civica IA
+                </button>
+              </div>
             </div>
+
+            {dossier.paye && dossier.paiementConfirme && (
+              <div className="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-3 min-w-0">
+                  <PaymentMethodIcon
+                    mode={dossier.paiementConfirme.modePaiement}
+                    size={26}
+                    className="shrink-0"
+                  />
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="font-bold text-emerald-950 flex items-center gap-1.5 flex-wrap">
+                      <Receipt size={13} className="text-emerald-700 shrink-0" />
+                      <span>Quittance {dossier.paiementConfirme.quittanceNumero}</span>
+                      <span className="text-emerald-700">·</span>
+                      <span>{formatXaf(dossier.paiementConfirme.montantTotal)}</span>
+                    </div>
+                    <div className="text-[11px] text-emerald-800 flex flex-wrap gap-x-3 gap-y-0.5">
+                      <span>
+                        Mode :{' '}
+                        <strong>
+                          {dossier.paiementConfirme.instrumentMasque ||
+                            formatModeDisplay(dossier.paiementConfirme.modePaiement)}
+                        </strong>
+                      </span>
+                      <span>
+                        Réf. :{' '}
+                        <strong className="font-mono">
+                          {dossier.paiementConfirme.referenceTransaction}
+                        </strong>
+                      </span>
+                      <span>
+                        Réglé le :{' '}
+                        <strong>
+                          {new Date(
+                            dossier.paiementConfirme.confirmedAt ||
+                              dossier.paiementConfirme.createdAt
+                          ).toLocaleString('fr-FR')}
+                        </strong>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <a
+                  href="#paiement"
+                  className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-900 font-bold hover:bg-emerald-100 transition-colors shrink-0"
+                >
+                  Quittance &amp; répartition ↓
+                </a>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
               <div>
@@ -194,11 +281,44 @@ export const SuiviDossierPage: React.FC = () => {
             </div>
 
             {dossier.motifRejet && (
-              <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs">
-                <span className="font-bold">Motif du rejet administratif : </span>
-                {dossier.motifRejet}
+              <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span className="font-bold">Motif du rejet administratif : </span>
+                  {dossier.motifRejet}
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent('civica-ia:ask', {
+                        detail: {
+                          question: `Aidez-moi à comprendre ce motif de rejet et quelles pièces fournir pour régulariser mon dossier ${dossier.numeroSuivi} : "${dossier.motifRejet}"`,
+                          numeroSuivi: dossier.numeroSuivi,
+                          demarcheCode: dossier.demarcheCode,
+                        },
+                      })
+                    )
+                  }
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-100 text-rose-800 border border-rose-300 font-semibold shrink-0"
+                >
+                  <img
+                    src="/civica-logo-mark.svg"
+                    alt=""
+                    className="w-3.5 h-3.5 rounded-full bg-white p-[1px] object-contain"
+                  />{' '}
+                  Comprendre avec Civica IA
+                </button>
               </div>
             )}
+          </div>
+
+          <div id="paiement">
+            <PaymentCheckoutPanel
+              numeroSuivi={dossier.numeroSuivi}
+              demarcheCode={dossier.demarcheCode}
+              initialPaiement={dossier.paiementConfirme}
+              onPaymentSuccess={() => fetchDossier(dossier.numeroSuivi)}
+            />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

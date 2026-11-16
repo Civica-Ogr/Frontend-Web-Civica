@@ -57,7 +57,7 @@ export const ConfidentialitePage: React.FC = () => {
           <li><strong>Données d'authentification :</strong> mot de passe haché (bcrypt), code OTP de vérification</li>
           <li><strong>Données de dossier :</strong> nature des démarches, pièces justificatives téléversées, historique d'instruction</li>
           <li><strong>Données de connexion :</strong> adresse IP, User-Agent, horodatage de connexion</li>
-          <li><strong>Cookies techniques :</strong> token d'authentification JWT stocké localement (localStorage)</li>
+          <li><strong>Cookies techniques :</strong> token d'authentification JWT stocké par session d'onglet (sessionStorage)</li>
         </ul>
       </Section>
 

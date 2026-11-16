@@ -57,7 +57,7 @@ const COOKIE_CATEGORIES = [
       {
         label: 'Token d\'authentification JWT',
         description:
-          'Stocké dans localStorage. Contient votre jeton d\'accès signé permettant de maintenir votre session active sur la plateforme CIVICA. Expire automatiquement après 24 heures.',
+          'Stocké dans sessionStorage (isolé à votre onglet actif). Contient votre jeton d\'accès signé permettant de maintenir votre session active sur la plateforme CIVICA. Expire automatiquement à la fermeture de l\'onglet ou après 24 heures.',
         forced: true,
         defaultOn: true,
       },
@@ -137,7 +137,7 @@ export const CookiesPage: React.FC = () => {
       {/* Introduction */}
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-base text-slate-800 leading-relaxed space-y-3">
         <p>
-          La plateforme CIVICA utilise des cookies et technologies similaires (localStorage)
+          La plateforme CIVICA utilise des cookies et technologies similaires (sessionStorage)
           pour assurer son bon fonctionnement, mémoriser vos préférences et améliorer votre
           expérience utilisateur.
         </p>
@@ -157,8 +157,8 @@ export const CookiesPage: React.FC = () => {
           informations sur votre visite pour améliorer votre expérience.
         </p>
         <p className="text-base text-slate-700 leading-relaxed">
-          CIVICA utilise principalement le <strong>localStorage</strong> de votre navigateur
-          (mécanisme similaire aux cookies) pour stocker votre token d'authentification JWT
+          CIVICA utilise principalement le <strong>sessionStorage</strong> de votre navigateur
+          (stockage isolé par onglet) pour stocker votre token d'authentification JWT
           de manière sécurisée côté client.
         </p>
       </div>

@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { authApi } from '../api/auth.api';
 import { useAuth } from '../context/AuthContext';
+import { getDefaultDashboardRoute } from '../utils/roles';
 import { Lock, AlertCircle, ArrowRight } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const redirectUrl = searchParams.get('redirect') || '/';
+  const explicitRedirect = searchParams.get('redirect');
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -24,7 +25,11 @@ export const LoginPage: React.FC = () => {
     try {
       const jwtData = await authApi.signin({ identifiant, password });
       login(jwtData);
-      navigate(redirectUrl);
+      const target =
+        explicitRedirect && explicitRedirect !== '/'
+          ? explicitRedirect
+          : getDefaultDashboardRoute(jwtData.role);
+      navigate(target);
     } catch (err: any) {
       const status = err.response?.status;
       const msg = err.response?.data?.message || 'Identifiant ou mot de passe incorrect.';
@@ -50,10 +55,10 @@ export const LoginPage: React.FC = () => {
             <Lock size={22} />
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Connexion Citoyenne
+            Connexion à CIVICA
           </h1>
           <p className="text-xs text-slate-500">
-            Accédez à vos démarches et dossiers administratifs sécurisés.
+            Portail Citoyen &amp; Espace Professionnel (Agents, Responsables, Administration).
           </p>
         </div>
 

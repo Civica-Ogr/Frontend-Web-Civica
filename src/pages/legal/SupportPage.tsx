@@ -52,7 +52,7 @@ const FAQ_ITEMS = [
   {
     question: "Comment réinitialiser mon mot de passe ?",
     answer:
-      "La fonctionnalité de réinitialisation de mot de passe est en cours de déploiement. En attendant, contactez notre support à civika.contact@gmail.com en indiquant l'adresse email de votre compte. Nous vous guiderons pour sécuriser l'accès à votre espace citoyen.",
+      "La fonctionnalité de réinitialisation de mot de passe est en cours de déploiement. En attendant, contactez notre support à civica.contacts@gmail.com en indiquant l'adresse email de votre compte. Nous vous guiderons pour sécuriser l'accès à votre espace citoyen.",
   },
 ];
 
@@ -100,7 +100,7 @@ export const SupportPage: React.FC = () => {
       {/* Canaux de contact */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <a
-          href="mailto:civika.contact@gmail.com"
+          href="mailto:civica.contacts@gmail.com"
           className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-blue-900 hover:shadow-md transition-all group shadow-sm"
         >
           <div className="h-12 w-12 bg-blue-50 text-blue-900 rounded-xl flex items-center justify-center group-hover:bg-blue-900 group-hover:text-white transition-colors">
@@ -108,7 +108,7 @@ export const SupportPage: React.FC = () => {
           </div>
           <div className="text-center">
             <p className="text-xs font-bold text-slate-800 uppercase tracking-wider">Email Officiel</p>
-            <p className="text-sm font-medium text-slate-600 mt-1">civika.contact@gmail.com</p>
+            <p className="text-sm font-medium text-slate-600 mt-1">civica.contacts@gmail.com</p>
           </div>
         </a>
 

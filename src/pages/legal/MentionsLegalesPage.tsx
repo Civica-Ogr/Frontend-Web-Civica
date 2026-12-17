@@ -45,8 +45,8 @@ export const MentionsLegalesPage: React.FC = () => {
         <p><strong>Année académique :</strong> 2026 – 2027</p>
         <p>
           <strong>Contact :</strong>{' '}
-          <a href="mailto:civika.contact@gmail.com" className="text-blue-900 underline">
-            civika.contact@gmail.com
+          <a href="mailto:civica.contacts@gmail.com" className="text-blue-900 underline">
+            civica.contacts@gmail.com
           </a>
         </p>
         <p>
@@ -124,10 +124,10 @@ export const MentionsLegalesPage: React.FC = () => {
           contacter à l'adresse suivante :
         </p>
         <a
-          href="mailto:civika.contact@gmail.com"
+          href="mailto:civica.contacts@gmail.com"
           className="inline-block mt-1 text-blue-900 font-semibold underline"
         >
-          civika.contact@gmail.com
+          civica.contacts@gmail.com
         </a>
       </Block>
 

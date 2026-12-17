@@ -157,8 +157,8 @@ export const CguPage: React.FC = () => {
           </p>
           <p>
             L'utilisateur peut demander la suppression de son compte à tout moment en écrivant à{' '}
-            <a href="mailto:civika.contact@gmail.com" className="text-blue-900 underline">
-              civika.contact@gmail.com
+            <a href="mailto:civica.contacts@gmail.com" className="text-blue-900 underline">
+              civica.contacts@gmail.com
             </a>.
             Les dossiers en cours d'instruction au moment de la suppression seront archivés
             conformément aux obligations légales.

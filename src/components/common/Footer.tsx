@@ -74,11 +74,11 @@ export const Footer: React.FC = () => {
             <ul className="text-xs text-slate-400 space-y-3">
               <li>
                 <a
-                  href="mailto:civika.contact@gmail.com"
+                  href="mailto:civica.contacts@gmail.com"
                   className="flex items-center gap-2 hover:text-white transition-colors"
                 >
                   <Mail size={13} className="shrink-0 text-blue-400" />
-                  <span>civika.contact@gmail.com</span>
+                  <span>civica.contacts@gmail.com</span>
                 </a>
               </li>
               <li>

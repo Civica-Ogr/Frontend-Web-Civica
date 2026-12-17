@@ -46,7 +46,7 @@ export const ConfidentialitePage: React.FC = () => {
           Université de Yaoundé I, République du Cameroun.
         </p>
         <p>
-          Contact : <a href="mailto:civika.contact@gmail.com" className="text-blue-900 underline font-medium">civika.contact@gmail.com</a>
+          Contact : <a href="mailto:civica.contacts@gmail.com" className="text-blue-900 underline font-medium">civica.contacts@gmail.com</a>
         </p>
       </Section>
 
@@ -214,8 +214,8 @@ export const ConfidentialitePage: React.FC = () => {
         </ul>
         <p>
           Pour exercer ces droits, contactez-nous à{' '}
-          <a href="mailto:civika.contact@gmail.com" className="text-blue-900 underline font-medium">
-            civika.contact@gmail.com
+          <a href="mailto:civica.contacts@gmail.com" className="text-blue-900 underline font-medium">
+            civica.contacts@gmail.com
           </a>.
         </p>
       </Section>

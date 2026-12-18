@@ -1,0 +1,39 @@
+# CIVICA — Documentation Complète (Cameroun)
+
+> CIVICA est un système centralisé de suivi et de gestion des démarches administratives au Cameroun, composé d'un portail Web (https://web.civica.nb-mind.com/), d'une application mobile citoyenne Android/iOS et d'une API REST sécurisée (https://api-civica.onrender.com).
+
+## 1. Objectif de la plateforme
+
+CIVICA permet aux citoyens camerounais d'éviter les déplacements inutiles, les pertes de dossiers et les intermédiaires informels en offrant :
+- Un dépôt guidé de dossiers administratifs avec contrôle de complétude des pièces par **Civica IA**.
+- Un **numéro de suivi unique** généré dès l'enregistrement du dossier (ex. `CIVICA-2026-11-14-DOS-001`) consultable publiquement sans connexion sur https://web.civica.nb-mind.com/suivi.
+- Une chronologie horodatée transparente des étapes (`SOUMIS`, `EN_VERIFICATION`, `TRANSFERE`, `VALIDE`, `REJETE`, `RETIRE`).
+- Des notifications par e-mail et en application à chaque avancée ou motif de rejet reformulé clairement pour le citoyen.
+- Le règlement dématérialisé des droits et timbres officiels (MTN Mobile Money, Orange Money, Carte Bancaire, Compte Bancaire) avec quittance numérique.
+
+## 2. Démarches administratives et organismes partenaires
+
+- **Carte Nationale d'Identité (CNI biométrique — `DEM-CNI`)** :
+  - Organisme : Délégation Générale à la Sûreté Nationale (DGSN).
+  - Délai indicatif : 14 jours.
+- **Extrait d'Acte de Naissance (`DEM-ACTE-NAISS`)** :
+  - Organisme : Mairies et Centres d'État Civil (dont Mairie de Yaoundé 1er).
+  - Variantes de circuit : circuit standard, jugement supplétif, transcription consulaire / diaspora.
+  - Délai indicatif : 3 jours.
+- **Bulletin N°3 du Casier Judiciaire (`DEM-CASIER-JUD`)** :
+  - Organisme : Greffe Central des Tribunaux de Première Instance (TPI).
+  - Délai indicatif : 2 jours.
+
+## 3. Applications disponibles
+
+- **Portail Web Citoyen & Agents :** https://web.civica.nb-mind.com/
+  - Espace Citoyen : inscription par e-mail (code OTP), dépôt de dossier, pièces justificatives (PDF, JPG, PNG), suivi public et mes dossiers.
+  - Espace Institutionnel (Web uniquement) : traitement par les Agents, supervision par les Sous-Responsables et Responsables d'organisation, administration globale.
+- **Application Mobile Citoyenne (Android APK & Expo) :** dédiée exclusivement aux comptes citoyens (`ROLE_CITOYEN`) pour numériser les pièces par appareil photo/PDF, régler les frais officiels et suivre ses dossiers en mobilité.
+
+## 4. Éditeur, cadre académique et support
+
+- **Éditeur :** Équipe Projet CIVICA — Cours INF4027 (Génie Logiciel, Master 1 Informatique), Université de Yaoundé I, Cameroun.
+- **Assistance & Contact :** civica.contacts@gmail.com | Page Support : https://web.civica.nb-mind.com/support
+- **Cadre juridique :** Conforme aux principes de cybersécurité et protection numérique au Cameroun (Loi n°2010/012 et Loi n°2019/021) — détails sur https://web.civica.nb-mind.com/mentions-legales et https://web.civica.nb-mind.com/confidentialite.
+

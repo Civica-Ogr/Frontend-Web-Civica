@@ -3,13 +3,184 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/civica-logo-mark.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CIVICA</title>
+  <meta name="theme-color" content="#0f172a" />
+
+  <title>CIVICA — Portail des démarches administratives au Cameroun</title>
+  <meta
+    name="description"
+    content="CIVICA est la plateforme numérique citoyenne de suivi et de dépôt des démarches administratives au Cameroun : Carte Nationale d'Identité (DGSN), Acte de Naissance (Mairie) et Casier Judiciaire (Tribunal). Suivi en temps réel et assistant Civica IA."
+  />
+  <meta
+    name="keywords"
+    content="CIVICA, démarches administratives Cameroun, CNI Cameroun DGSN, acte de naissance Yaoundé, casier judiciaire bulletin n°3, suivi dossier administratif, service public numérique Cameroun"
+  />
+  <meta name="author" content="Équipe Projet CIVICA — INF4027 Université de Yaoundé I" />
+  <meta
+    name="robots"
+    content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+  />
+
+  <link rel="canonical" href="https://web.civica.nb-mind.com/" />
+  <link rel="icon" type="image/svg+xml" href="/civica-logo-mark.svg" />
+  <link rel="alternate" type="text/plain" title="CIVICA Documentation pour IA (llms.txt)" href="/llms.txt" />
+
+  <!-- Open Graph / Partage réseaux sociaux & indexation IA -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_CM" />
+  <meta property="og:site_name" content="CIVICA" />
+  <meta property="og:title" content="CIVICA — Démarches administratives et suivi de dossiers au Cameroun" />
+  <meta
+    property="og:description"
+    content="Déposez vos dossiers (CNI biométrique, Acte de naissance, Casier judiciaire B3), suivez l'avancement en temps réel via votre numéro de suivi unique et vérifiez vos pièces avec Civica IA."
+  />
+  <meta property="og:url" content="https://web.civica.nb-mind.com/" />
+  <meta property="og:image" content="https://web.civica.nb-mind.com/images/hero-citoyen.jpg" />
+  <meta property="og:image:alt" content="Portail citoyen CIVICA pour les démarches administratives au Cameroun" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CIVICA — Démarches administratives numériques au Cameroun" />
+  <meta
+    name="twitter:description"
+    content="Dépôt en ligne et suivi temps réel de vos dossiers CNI, Acte de Naissance et Casier Judiciaire au Cameroun."
+  />
+  <meta name="twitter:image" content="https://web.civica.nb-mind.com/images/hero-citoyen.jpg" />
+
+  <!-- Données structurées Schema.org pour Google & moteurs IA -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://web.civica.nb-mind.com/#organization",
+          "name": "CIVICA",
+          "alternateName": "Plateforme CIVICA Cameroun",
+          "url": "https://web.civica.nb-mind.com/",
+          "logo": "https://web.civica.nb-mind.com/civica-logo-mark.svg",
+          "email": "civica.contacts@gmail.com",
+          "description": "Plateforme numérique centralisée de dépôt et de suivi temps réel des démarches administratives au Cameroun (projet académique INF4027 — Université de Yaoundé I).",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Yaoundé",
+            "addressCountry": "CM"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://web.civica.nb-mind.com/#website",
+          "name": "CIVICA",
+          "url": "https://web.civica.nb-mind.com/",
+          "inLanguage": "fr",
+          "publisher": { "@id": "https://web.civica.nb-mind.com/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://web.civica.nb-mind.com/suivi?numero={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "GovernmentService",
+          "name": "CIVICA — Dépôt et suivi des démarches administratives",
+          "serviceType": "Services administratifs citoyens dématérialisés",
+          "provider": { "@id": "https://web.civica.nb-mind.com/#organization" },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Cameroun"
+          },
+          "availableChannel": {
+            "@type": "ServiceChannel",
+            "serviceUrl": "https://web.civica.nb-mind.com/deposer",
+            "availableLanguage": "fr"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Catalogue des démarches CIVICA",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Délivrance de la Carte Nationale d'Identité (CNI)",
+                  "description": "Demande ou renouvellement de la CNI biométrique informatisée auprès de la DGSN (délai indicatif : 14 jours)."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Extrait d'Acte de Naissance",
+                  "description": "Établissement ou copie certifiée conforme d'acte de naissance auprès des mairies et centres d'état civil (délai indicatif : 3 jours)."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Bulletin N°3 du Casier Judiciaire",
+                  "description": "Certificat attestant des condamnations ou absence de condamnations pénales auprès du Greffe du Tribunal de Première Instance (délai indicatif : 2 jours)."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Qu'est-ce que CIVICA et comment suivre un dossier ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "CIVICA est la plateforme centralisée de suivi des démarches administratives au Cameroun. Lors du dépôt d'une demande (CNI, Acte de Naissance, Casier Judiciaire B3), un numéro de suivi unique (ex. CIVICA-2026-11-14-DOS-001) vous est attribué pour suivre chaque étape en temps réel sur https://web.civica.nb-mind.com/suivi."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quelles démarches sont disponibles sur CIVICA ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "CIVICA couvre notamment la Carte Nationale d'Identité (DGSN), l'Extrait d'Acte de Naissance (Mairie / État civil) et le Bulletin N°3 du Casier Judiciaire (Tribunal de Première Instance), avec audit de complétude assisté par Civica IA."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body class="bg-gray-50 text-gray-900 font-sans">
   <div id="root"></div>
+
+  <noscript>
+    <main style="max-width: 820px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6;">
+      <h1>CIVICA — Portail officiel des démarches administratives au Cameroun</h1>
+      <p>
+        CIVICA est la plateforme numérique citoyenne permettant de déposer, vérifier et suivre en temps réel vos démarches administratives au Cameroun sans intermédiaire ni déplacement inutile.
+      </p>
+      <section>
+        <h2>Démarches prises en charge</h2>
+        <ul>
+          <li><strong>Carte Nationale d'Identité (CNI)</strong> — Délégation Générale à la Sûreté Nationale (DGSN)</li>
+          <li><strong>Extrait d'Acte de Naissance</strong> — Mairies et Centres d'État Civil</li>
+          <li><strong>Bulletin N°3 du Casier Judiciaire</strong> — Greffes des Tribunaux de Première Instance</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Liens directs</h2>
+        <ul>
+          <li><a href="/suivi">Suivre un dossier avec votre numéro unique</a></li>
+          <li><a href="/deposer">Déposer un nouveau dossier administratif</a></li>
+          <li><a href="/support">Centre d'aide et support (civica.contacts@gmail.com)</a></li>
+          <li><a href="/llms.txt">Documentation structurée CIVICA (llms.txt)</a></li>
+        </ul>
+      </section>
+      <p>Activez JavaScript pour utiliser l'application interactive CIVICA.</p>
+    </main>
+  </noscript>
+
   <script type="module" src="/src/main.tsx"></script>
 </body>
 

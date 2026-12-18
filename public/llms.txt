@@ -1,0 +1,27 @@
+# CIVICA — Plateforme de Suivi des Démarches Administratives au Cameroun
+
+> CIVICA est une plateforme numérique citoyenne et institutionnelle conçue pour dématérialiser le dépôt, le paiement des frais officiels, la vérification assistée par IA (Civica IA) et le suivi en temps réel des démarches administratives au Cameroun (projet académique INF4027 — Master 1 Informatique, Université de Yaoundé I).
+
+- Portail Web public : https://web.civica.nb-mind.com/
+- API REST Backend : https://api-civica.onrender.com
+- Contact officiel : civica.contacts@gmail.com
+
+## Services publics disponibles
+
+- [Accueil CIVICA](https://web.civica.nb-mind.com/): Présentation de la plateforme, recherche rapide par numéro de suivi et catalogue des démarches.
+- [Suivi de dossier en temps réel](https://web.civica.nb-mind.com/suivi): Consultation publique de l'avancement d'un dossier via son numéro de suivi unique (format `CIVICA-YYYY-MM-DD-DOS-XXX`).
+- [Dépôt d'un nouveau dossier](https://web.civica.nb-mind.com/deposer): Soumission guidée en ligne de dossiers (CNI, Acte de Naissance, Casier Judiciaire B3) avec pièces justificatives et règlement des frais.
+- [Centre d'aide & FAQ](https://web.civica.nb-mind.com/support): Questions fréquentes, délais indicatifs et canaux d'assistance citoyenne.
+
+## Démarches principales au Cameroun
+
+1. **Délivrance de la Carte Nationale d'Identité (CNI)** (`DEM-CNI`) — Délégation Générale à la Sûreté Nationale (DGSN), délai indicatif : 14 jours.
+2. **Extrait d'Acte de Naissance** (`DEM-ACTE-NAISS`) — Mairies / Centres d'État Civil (avec simulateur de circuit standard, jugement supplétif ou transcription consulaire), délai indicatif : 3 jours.
+3. **Bulletin N°3 du Casier Judiciaire** (`DEM-CASIER-JUD`) — Greffe des Tribunaux de Première Instance, délai indicatif : 2 jours.
+
+## Documentation détaillée
+
+- [Version complète pour IA (llms-full.txt)](https://web.civica.nb-mind.com/llms-full.txt): Détails complets sur le fonctionnement, les rôles, la sécurité, les paiements et le suivi citoyen.
+- [Mentions légales](https://web.civica.nb-mind.com/mentions-legales): Cadre légal camerounais et éditeur académique (Université de Yaoundé I).
+- [Politique de confidentialité](https://web.civica.nb-mind.com/confidentialite): Protection des données personnelles des citoyens.
+

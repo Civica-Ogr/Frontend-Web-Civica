@@ -1,0 +1,68 @@
+User-agent: *
+Allow: /
+Allow: /suivi
+Allow: /deposer
+Allow: /support
+Allow: /mentions-legales
+Allow: /confidentialite
+Allow: /cgu
+Allow: /cookies
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /agent/
+Disallow: /responsable/
+Disallow: /admin/
+Disallow: /parametres
+Disallow: /mes-dossiers
+Disallow: /verify-email
+
+User-agent: Googlebot
+Allow: /
+Disallow: /agent/
+Disallow: /responsable/
+Disallow: /admin/
+Disallow: /parametres
+Disallow: /mes-dossiers
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /agent/
+Disallow: /responsable/
+Disallow: /admin/
+Disallow: /parametres
+Disallow: /mes-dossiers
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /agent/
+Disallow: /responsable/
+Disallow: /admin/
+Disallow: /parametres
+Disallow: /mes-dossiers
+
+User-agent: GPTBot
+Allow: /
+Disallow: /agent/
+Disallow: /responsable/
+Disallow: /admin/
+Disallow: /parametres
+Disallow: /mes-dossiers
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /agent/
+Disallow: /responsable/
+Disallow: /admin/
+Disallow: /parametres
+Disallow: /mes-dossiers
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /agent/
+Disallow: /responsable/
+Disallow: /admin/
+Disallow: /parametres
+Disallow: /mes-dossiers
+
+Sitemap: https://web.civica.nb-mind.com/sitemap.xml
+

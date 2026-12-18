@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/common/Navbar';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
+import { RouteSeoManager } from './components/common/RouteSeoManager';
 import { ScrollToTop } from './components/common/ScrollToTop';
 import { HomePage } from './pages/HomePage';
 import { SuiviDossierPage } from './pages/SuiviDossierPage';
@@ -26,6 +27,7 @@ export default function App() {
     <AuthProvider>
       <Router>
         <ScrollToTop />
+        <RouteSeoManager />
         <div className="min-h-screen bg-slate-50 flex flex-col text-slate-800 font-sans selection:bg-blue-900 selection:text-white">
           <Navbar />
 

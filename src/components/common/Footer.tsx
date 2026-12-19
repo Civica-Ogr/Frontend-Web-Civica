@@ -1,6 +1,40 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Mail, MessageCircle, Smartphone, Download } from 'lucide-react';
+import { Shield, Mail, MessageCircle, Download } from 'lucide-react';
+
+const AndroidLogoIcon: React.FC<{ size?: number }> = ({ size = 22 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    {/* Antennes */}
+    <path
+      d="M9.4 4.7L8.1 2.4M14.6 4.7L15.9 2.4"
+      stroke="#3DDC84"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+    />
+    {/* Tête */}
+    <path d="M6.8 9.2A5.2 5.2 0 0 1 17.2 9.2Z" fill="#3DDC84" />
+    {/* Yeux */}
+    <circle cx="9.8" cy="7.0" r="0.65" fill="#073042" />
+    <circle cx="14.2" cy="7.0" r="0.65" fill="#073042" />
+    {/* Corps */}
+    <path
+      d="M6.8 10.1H17.2V16.9A1.5 1.5 0 0 1 15.7 18.4H8.3A1.5 1.5 0 0 1 6.8 16.9Z"
+      fill="#3DDC84"
+    />
+    {/* Bras */}
+    <rect x="3.9" y="10.1" width="2.1" height="5.8" rx="1.05" fill="#3DDC84" />
+    <rect x="18.0" y="10.1" width="2.1" height="5.8" rx="1.05" fill="#3DDC84" />
+    {/* Jambes */}
+    <rect x="8.7" y="17.5" width="2.1" height="4.4" rx="1.05" fill="#3DDC84" />
+    <rect x="13.2" y="17.5" width="2.1" height="4.4" rx="1.05" fill="#3DDC84" />
+  </svg>
+);
 
 export const Footer: React.FC = () => {
   const annee = new Date().getFullYear();
@@ -33,9 +67,11 @@ export const Footer: React.FC = () => {
                 download="Civica-Citoyen.apk"
                 type="application/vnd.android.package-archive"
                 aria-label="Télécharger l'application mobile Android CIVICA pour les citoyens (fichier APK)"
-                className="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 text-white transition-colors shadow-sm"
+                className="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 text-white transition-colors shadow-sm"
               >
-                <Smartphone size={18} className="shrink-0 text-blue-100" />
+                <span className="w-8 h-8 rounded-md bg-white flex items-center justify-center shrink-0 shadow-sm">
+                  <AndroidLogoIcon size={22} />
+                </span>
                 <div className="text-left leading-tight">
                   <div className="text-xs font-semibold flex items-center gap-1.5">
                     <span>Application Android</span>

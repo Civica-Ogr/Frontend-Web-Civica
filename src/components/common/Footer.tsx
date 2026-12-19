@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Mail, MessageCircle } from 'lucide-react';
+import { Shield, Mail, MessageCircle, Smartphone, Download } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const annee = new Date().getFullYear();
+  const apkDownloadUrl =
+    (import.meta.env.VITE_ANDROID_APK_URL as string | undefined)?.trim() ||
+    '/downloads/civica-citoyen.apk';
 
   return (
     <footer className="bg-slate-900 text-slate-300 border-t border-slate-800 mt-auto">
@@ -23,6 +26,26 @@ export const Footer: React.FC = () => {
             <div className="pt-1 flex items-center gap-2 text-[11px] text-emerald-400 font-medium">
               <Shield size={13} />
               <span>Système sécurisé et chiffré</span>
+            </div>
+            <div className="pt-2">
+              <a
+                href={apkDownloadUrl}
+                download="Civica-Citoyen.apk"
+                type="application/vnd.android.package-archive"
+                aria-label="Télécharger l'application mobile Android CIVICA pour les citoyens (fichier APK)"
+                className="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 text-white transition-colors shadow-sm"
+              >
+                <Smartphone size={18} className="shrink-0 text-blue-100" />
+                <div className="text-left leading-tight">
+                  <div className="text-xs font-semibold flex items-center gap-1.5">
+                    <span>Application Android</span>
+                    <Download size={12} className="shrink-0" />
+                  </div>
+                  <div className="text-[10px] text-blue-100">
+                    Télécharger l&apos;APK Citoyen (~44 Mo)
+                  </div>
+                </div>
+              </a>
             </div>
           </div>
 

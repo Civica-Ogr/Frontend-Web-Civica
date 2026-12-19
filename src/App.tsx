@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/common/Navbar';
+import { MobileAppBanner } from './components/common/MobileAppBanner';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { RouteSeoManager } from './components/common/RouteSeoManager';
 import { ScrollToTop } from './components/common/ScrollToTop';
@@ -29,6 +30,7 @@ export default function App() {
         <ScrollToTop />
         <RouteSeoManager />
         <div className="min-h-screen bg-slate-50 flex flex-col text-slate-800 font-sans selection:bg-blue-900 selection:text-white">
+          <MobileAppBanner />
           <Navbar />
 
           <main className="flex-1">

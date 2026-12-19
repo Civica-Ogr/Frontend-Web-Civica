@@ -1,46 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, Mail, MessageCircle, Download } from 'lucide-react';
-
-const AndroidLogoIcon: React.FC<{ size?: number }> = ({ size = 22 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden="true"
-  >
-    {/* Antennes */}
-    <path
-      d="M9.4 4.7L8.1 2.4M14.6 4.7L15.9 2.4"
-      stroke="#3DDC84"
-      strokeWidth="1.3"
-      strokeLinecap="round"
-    />
-    {/* Tête */}
-    <path d="M6.8 9.2A5.2 5.2 0 0 1 17.2 9.2Z" fill="#3DDC84" />
-    {/* Yeux */}
-    <circle cx="9.8" cy="7.0" r="0.65" fill="#073042" />
-    <circle cx="14.2" cy="7.0" r="0.65" fill="#073042" />
-    {/* Corps */}
-    <path
-      d="M6.8 10.1H17.2V16.9A1.5 1.5 0 0 1 15.7 18.4H8.3A1.5 1.5 0 0 1 6.8 16.9Z"
-      fill="#3DDC84"
-    />
-    {/* Bras */}
-    <rect x="3.9" y="10.1" width="2.1" height="5.8" rx="1.05" fill="#3DDC84" />
-    <rect x="18.0" y="10.1" width="2.1" height="5.8" rx="1.05" fill="#3DDC84" />
-    {/* Jambes */}
-    <rect x="8.7" y="17.5" width="2.1" height="4.4" rx="1.05" fill="#3DDC84" />
-    <rect x="13.2" y="17.5" width="2.1" height="4.4" rx="1.05" fill="#3DDC84" />
-  </svg>
-);
+import { ANDROID_APK_DOWNLOAD_URL, AndroidLogoIcon } from './AndroidLogoIcon';
 
 export const Footer: React.FC = () => {
   const annee = new Date().getFullYear();
-  const apkDownloadUrl =
-    (import.meta.env.VITE_ANDROID_APK_URL as string | undefined)?.trim() ||
-    '/downloads/civica-citoyen.apk';
 
   return (
     <footer className="bg-slate-900 text-slate-300 border-t border-slate-800 mt-auto">
@@ -63,7 +27,7 @@ export const Footer: React.FC = () => {
             </div>
             <div className="pt-2">
               <a
-                href={apkDownloadUrl}
+                href={ANDROID_APK_DOWNLOAD_URL}
                 download="Civica-Citoyen.apk"
                 type="application/vnd.android.package-archive"
                 aria-label="Télécharger l'application mobile Android CIVICA pour les citoyens (fichier APK)"

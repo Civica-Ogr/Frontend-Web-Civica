@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { authApi } from '../api/auth.api';
 import { PasswordInput } from '../components/common/PasswordInput';
+import { AdminWorkflow3DBackground } from '../components/common/AdminWorkflow3DBackground';
 import {
   UserPlus,
   AlertCircle,
@@ -76,18 +77,10 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-[88vh] overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/50 to-emerald-50/40 flex items-center justify-center px-4 py-10 sm:py-14">
-      {/* Halos d'arrière-plan animés */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl civica-float-slow"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl civica-float-slow"
-      />
+    <div className="relative min-h-[calc(100vh-4rem)] overflow-hidden flex items-center justify-center px-4 py-12 sm:py-16">
+      <AdminWorkflow3DBackground variant="register" />
 
-      <div className="relative w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
         {/* Panneau d'accueil citoyen */}
         <section
           aria-label="Étapes de création du compte citoyen"
@@ -156,7 +149,7 @@ export const RegisterPage: React.FC = () => {
         {/* Carte d'inscription */}
         <section
           aria-labelledby="register-heading"
-          className="order-1 lg:order-2 lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-9 shadow-xl space-y-6 civica-enter-up"
+          className="order-1 lg:order-2 lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl border border-white/90 p-7 sm:p-9 shadow-2xl shadow-blue-950/10 space-y-6 civica-enter-up"
         >
           <div className="text-center space-y-2">
             <div className="h-12 w-12 mx-auto bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-2xl flex items-center justify-center shadow-md shadow-emerald-600/20">

@@ -4,6 +4,7 @@ import { authApi } from '../api/auth.api';
 import { useAuth } from '../context/AuthContext';
 import { getDefaultDashboardRoute } from '../utils/roles';
 import { PasswordInput } from '../components/common/PasswordInput';
+import { AdminWorkflow3DBackground } from '../components/common/AdminWorkflow3DBackground';
 import {
   Lock,
   AlertCircle,
@@ -27,15 +28,15 @@ interface TeamMember {
 const PROTOTYPE_TEAM: TeamMember[] = [
   {
     name: 'M. NASSARAMADJI Nasaire',
-    role: 'Scrum Master',
+    role: 'Scrum Master, Développeur Full Stack ',
     detail: 'Conception, coordination & développement du prototype CIVICA',
     initials: 'NN',
     gradient: 'from-blue-500 to-cyan-400',
   },
   {
     name: 'Mde NYAMA KOUM Shammah Hosanna',
-    role: 'Équipe Prototype CIVICA',
-    detail: 'Conception & réalisation du prototype CIVICA · Master 1 Info',
+    role: 'Développeuse Full Stack ',
+    detail: 'Conception & développement du prototype CIVICA',
     initials: 'NH',
     gradient: 'from-emerald-500 to-teal-400',
   },
@@ -92,18 +93,10 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-[85vh] overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/60 to-slate-100 flex items-center justify-center px-4 py-10 sm:py-14">
-      {/* Halos d'arrière-plan animés */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl civica-float-slow"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl civica-float-slow"
-      />
+    <div className="relative min-h-[calc(100vh-4rem)] overflow-hidden flex items-center justify-center px-4 py-12 sm:py-16">
+      <AdminWorkflow3DBackground variant="login" />
 
-      <div className="relative w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
         {/* Panneau institutionnel + Petite carte animée de l'équipe (4s) */}
         <section
           aria-label="Présentation de la plateforme et de l'équipe CIVICA"
@@ -154,7 +147,7 @@ export const LoginPage: React.FC = () => {
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-200">
                 <Users size={13} />
-                <span>Équipe Prototype · INF4027</span>
+                <span>Équipe Prototype</span>
               </div>
               <div className="flex items-center gap-1.5" aria-label="Sélection du membre de l'équipe">
                 {PROTOTYPE_TEAM.map((member, index) => (
@@ -163,11 +156,10 @@ export const LoginPage: React.FC = () => {
                     type="button"
                     onClick={() => setActiveMemberIndex(index)}
                     aria-label={`Afficher ${member.name}`}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      index === activeMemberIndex
-                        ? 'w-5 bg-emerald-400'
-                        : 'w-2 bg-white/35 hover:bg-white/60'
-                    }`}
+                    className={`h-2 rounded-full transition-all duration-300 ${index === activeMemberIndex
+                      ? 'w-5 bg-emerald-400'
+                      : 'w-2 bg-white/35 hover:bg-white/60'
+                      }`}
                   />
                 ))}
               </div>
@@ -205,7 +197,7 @@ export const LoginPage: React.FC = () => {
         {/* Carte de connexion */}
         <section
           aria-labelledby="login-heading"
-          className="order-1 lg:order-2 lg:col-span-6 bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-9 shadow-xl flex flex-col justify-center space-y-6 civica-enter-up"
+          className="order-1 lg:order-2 lg:col-span-6 bg-white/95 backdrop-blur-md rounded-3xl border border-white/90 p-7 sm:p-9 shadow-2xl shadow-blue-950/10 flex flex-col justify-center space-y-6 civica-enter-up"
         >
           <div className="text-center space-y-2">
             <div className="h-12 w-12 mx-auto bg-gradient-to-br from-blue-900 to-blue-700 text-white rounded-2xl flex items-center justify-center shadow-md shadow-blue-900/20">

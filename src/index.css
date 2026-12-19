@@ -19,3 +19,70 @@ dialog::backdrop {
   border-color: #dc2626;
   background-color: #fef2f2;
 }
+
+/* Animations douces d'interface (authentification & cartes) */
+@keyframes civicaFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes civicaFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+}
+
+@keyframes civicaTeamSwap {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes civicaProgressBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.civica-enter-up {
+  animation: civicaFadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.civica-float-slow {
+  animation: civicaFloatSlow 7s ease-in-out infinite;
+}
+
+.civica-team-swap {
+  animation: civicaTeamSwap 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.civica-progress-4s {
+  transform-origin: left center;
+  animation: civicaProgressBar 4s linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .civica-enter-up,
+  .civica-float-slow,
+  .civica-team-swap,
+  .civica-progress-4s {
+    animation: none !important;
+  }
+}
